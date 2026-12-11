@@ -1,0 +1,50 @@
+{% extends "blog/base.html" %}
+{% block title %}Your profile | CodeVerse{% endblock %}
+{% block body_class %}dashboard{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center"><div class="col-md-8 col-lg-6">
+        <section class="form-card overflow-hidden">
+            <header class="post-card-title"><h1 class="h4 mb-0">Your profile</h1></header>
+            <div class="p-4 p-md-5">
+                {% for message in messages %}
+                    <p class="alert alert-success" role="status">{{ message }}</p>
+                {% endfor %}
+                <div class="text-center mb-4">
+                    {% if profile.image %}
+                        <img class="profile-avatar" src="{{ profile.image.url }}" alt="Profile picture">
+                    {% else %}
+                        <div class="profile-avatar profile-avatar-placeholder" role="img" aria-label="No profile picture">{{ user.first_name|default:"?"|first|upper }}</div>
+                    {% endif %}
+                    <h2 class="h4 mt-3">{{ user.first_name|default:"Your profile" }}</h2>
+                </div>
+                {% if editing %}
+                    <h3 class="h5">Edit your details</h3>
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form.as_div }}
+                        <div class="d-flex flex-wrap gap-2 mt-4">
+                            <button class="btn btn-primary" type="submit">Save changes</button>
+                            <a class="btn btn-outline-secondary" href="{% url 'profile' %}">Cancel</a>
+                        </div>
+                    </form>
+                    <a class="d-inline-block mt-3" href="{% url 'password_change' %}">Change password</a>
+                {% else %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <tbody>
+                                <tr><th scope="row">User ID</th><td>{{ user.pk }}</td></tr>
+                                <tr><th scope="row">Email</th><td>{{ user.email }}</td></tr>
+                                <tr><th scope="row">Gender</th><td>{{ profile.gender|default:"Not provided" }}</td></tr>
+                                <tr><th scope="row">Status</th><td>{{ profile.about|default:"Not provided"|linebreaksbr }}</td></tr>
+                                <tr><th scope="row">Registered</th><td>{{ user.date_joined }}</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <a class="btn btn-primary" href="{% url 'profile' %}?edit=1">Edit profile</a>
+                {% endif %}
+            </div>
+        </section>
+    </div></div>
+</div>
+{% endblock %}

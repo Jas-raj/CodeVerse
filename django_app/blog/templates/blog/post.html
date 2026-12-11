@@ -1,0 +1,47 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% block title %}{{ post.title }} | CodeVerse{% endblock %}
+{% block body_class %}dashboard{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <article class="card post-card shadow">
+        <header class="post-card-title"><h1 class="h2 mb-0">{{ post.title }}</h1></header>
+        <div class="card-body p-4">
+            <p class="text-muted">By {{ post.author.first_name|default:"CodeVerse author" }} · {{ post.created_at }}{% if post.category %} · {{ post.category.name }}{% endif %}</p>
+            {% if user.is_authenticated and user.pk == post.author_id %}
+                <a class="btn btn-outline-danger mb-3" href="{% url 'delete_post' post.pk %}">Delete post</a>
+            {% endif %}
+            <img class="img-fluid post-detail-image mb-3" src="{% if post.image %}{{ post.image.url }}{% else %}{% static 'blog/default-post.jpg' %}{% endif %}" alt="Image for {{ post.title }}">
+            <div>{{ post.content|linebreaks }}</div>
+            {% if post.code %}<h2 class="h5">Code</h2><pre class="code-block"><code>{{ post.code }}</code></pre>{% endif %}
+            <p>{{ post.likes.count }} likes · {{ post.dislikes.count }} dislikes</p>
+            {% if user.is_authenticated %}
+            <div class="d-flex gap-2">
+                <form method="post" action="{% url 'toggle_like' post.pk %}">
+                    {% csrf_token %}<button class="btn {% if liked %}btn-primary{% else %}btn-outline-primary{% endif %} rounded-pill" type="submit" aria-pressed="{{ liked|yesno:'true,false' }}">Like</button>
+                </form>
+                <form method="post" action="{% url 'toggle_dislike' post.pk %}">
+                    {% csrf_token %}<button class="btn {% if disliked %}btn-primary{% else %}btn-outline-primary{% endif %} rounded-pill" type="submit" aria-pressed="{{ disliked|yesno:'true,false' }}">Dislike</button>
+                </form>
+            </div>
+            {% else %}<a href="{% url 'login' %}">Log in to react to this post</a>{% endif %}
+            <section id="comments" class="mt-4" aria-labelledby="comments-heading">
+                <h2 id="comments-heading" class="h4">Comments</h2>
+                {% for comment in comments %}
+                    <article class="border-bottom py-3">
+                        <strong>{{ comment.author.first_name|default:comment.author.username }}</strong>
+                        <time class="text-muted small" datetime="{{ comment.created_at|date:'c' }}">{{ comment.created_at }}</time>
+                        <div>{{ comment.content|linebreaks }}</div>
+                    </article>
+                {% empty %}<p>No comments yet.</p>{% endfor %}
+                {% if user.is_authenticated %}
+                    <form class="comment-form mt-3" method="post" action="{% url 'add_comment' post.pk %}">
+                        {% csrf_token %}{{ comment_form.as_div }}
+                        <button class="btn btn-primary mt-2" type="submit">Post comment</button>
+                    </form>
+                {% else %}<a href="{% url 'login' %}?next={{ request.path|urlencode }}">Log in to comment</a>{% endif %}
+            </section>
+        </div>
+    </article>
+</div>
+{% endblock %}

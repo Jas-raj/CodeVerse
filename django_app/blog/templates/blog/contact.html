@@ -1,0 +1,25 @@
+{% extends "blog/base.html" %}
+{% block body_class %}contact-background{% endblock %}
+{% block content %}
+<div class="container py-5"><div class="row justify-content-center"><div class="col-lg-8">
+    <div class="contact-card">
+        <h1 class="text-center text-info mb-4">Get in Touch</h1>
+        {% for message in messages %}<p class="alert alert-success" role="status">{{ message }}</p>{% endfor %}
+        {% if not configured %}<p class="alert alert-warning">Contact delivery is unavailable until email is configured. No message will be sent.</p>{% endif %}
+        <form method="post" class="contact-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <fieldset {% if not configured %}disabled{% endif %}>
+                {% for field in form %}
+                    <div class="mb-3">
+                        {{ field.label_tag }} {{ field }}
+                        {{ field.errors }}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-outline-info rounded-pill">Send</button>
+            </fieldset>
+        </form>
+        <a class="btn btn-outline-info rounded-pill mt-3" href="{% url 'home' %}">Back to home</a>
+    </div>
+</div></div></div>
+{% endblock %}

@@ -1,0 +1,23 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY before starting}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-true}
+      DJANGO_PRODUCTION: ${DJANGO_PRODUCTION:-false}
+      CODEVERSE_DB_PATH: /data/db.sqlite3
+      CODEVERSE_MEDIA_ROOT: /data/media
+      EMAIL_HOST: ${EMAIL_HOST:-}
+      EMAIL_PORT: ${EMAIL_PORT:-587}
+      EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+      EMAIL_USE_TLS: ${EMAIL_USE_TLS:-true}
+      EMAIL_USE_SSL: ${EMAIL_USE_SSL:-false}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-}
+      CONTACT_EMAIL_TO: ${CONTACT_EMAIL_TO:-}
+    volumes:
+      - codeverse-data:/data
+volumes:
+  codeverse-data:
