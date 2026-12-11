@@ -5,9 +5,11 @@ from django.contrib.auth import views as auth_views
 from django.urls import include, path
 
 from blog.forms import EmailAuthenticationForm
+from blog.views import uploaded_image
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("media/images/<str:filename>", uploaded_image, name="uploaded_image"),
     path("login/", auth_views.LoginView.as_view(
         template_name="blog/login.html", authentication_form=EmailAuthenticationForm
     ), name="login"),

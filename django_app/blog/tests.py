@@ -140,7 +140,7 @@ class CodeVerseFlowTests(TestCase):
         self.assertContains(response, 'href="/" aria-current="page"')
 
     def test_profile_update_and_existing_image(self):
-        with TemporaryDirectory() as media, override_settings(MEDIA_ROOT=media):
+        with TemporaryDirectory() as media, override_settings(MEDIA_ROOT=media, DEBUG=False):
             self.client.force_login(self.user)
             image = BytesIO()
             Image.new("RGB", (2, 2)).save(image, format="PNG")
@@ -154,6 +154,10 @@ class CodeVerseFlowTests(TestCase):
             self.assertTrue(self.user.profile.image.name.endswith(".png"))
             response = self.client.get(reverse("profile"))
             self.assertContains(response, self.user.profile.image.url)
+            image_response = self.client.get(self.user.profile.image.url)
+            self.assertEqual(image_response.status_code, 200)
+            self.assertEqual(image_response["Content-Type"], "image/png")
+            image_response.close()
             self.assertContains(response, "Your profile has been updated.")
             self.assertContains(response, "Bio")
             response = self.client.post(reverse("profile"), {

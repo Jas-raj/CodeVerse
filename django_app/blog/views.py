@@ -1,4 +1,5 @@
 import logging
+import re
 import smtplib
 
 from django.conf import settings
@@ -6,11 +7,12 @@ from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import redirect_to_login
+from django.core.files.storage import default_storage
 from django.core.mail import BadHeaderError, EmailMessage
 from django.db import IntegrityError, transaction
 from django.db.models import Count, IntegerField, OuterRef, Subquery, Value
 from django.db.models.functions import Coalesce
-from django.http import Http404, HttpResponseNotAllowed
+from django.http import FileResponse, Http404, HttpResponseNotAllowed
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods, require_POST
 
@@ -18,6 +20,28 @@ from .forms import CommentForm, ContactForm, PostForm, ProfileForm, Registration
 from .models import Category, Post, Profile
 
 logger = logging.getLogger(__name__)
+
+
+def uploaded_image(request, filename):
+    match = re.fullmatch(r"([a-f0-9]{32})\.(png|jpe?g|gif)", filename)
+    if not match:
+        raise Http404
+
+    image_name = f"images/{filename}"
+    if not (
+        Profile.objects.filter(image=image_name).exists()
+        or Post.objects.filter(image=image_name).exists()
+    ):
+        raise Http404
+
+    try:
+        image = default_storage.open(image_name)
+    except FileNotFoundError:
+        raise Http404 from None
+
+    extension = match.group(2)
+    content_type = "image/jpeg" if extension in {"jpg", "jpeg"} else f"image/{extension}"
+    return FileResponse(image, content_type=content_type)
 
 
 def home(request):
