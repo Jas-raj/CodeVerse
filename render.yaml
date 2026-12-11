@@ -5,7 +5,7 @@ services:
     plan: free
     rootDir: django_app
     buildCommand: bash build.sh
-    startCommand: python manage.py migrate && exec gunicorn codeverse.wsgi:application --bind 0.0.0.0:$PORT
+    startCommand: python manage.py migrate && python manage.py seed_demo_content && exec gunicorn codeverse.wsgi:application --bind 0.0.0.0:$PORT
     healthCheckPath: /
     envVars:
       - key: PYTHON_VERSION

@@ -1,5 +1,5 @@
 import os
-from io import BytesIO
+from io import BytesIO, StringIO
 from importlib import import_module
 from pathlib import Path
 from runpy import run_path
@@ -15,6 +15,7 @@ from django.contrib.auth.models import User
 from django.core import mail
 from django.core.exceptions import ImproperlyConfigured
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.management import call_command
 from django.db import IntegrityError, connection
 from django.templatetags.static import static
 from django.test import Client, TestCase, override_settings
@@ -28,6 +29,21 @@ class StylesheetTests(StaticLiveServerTestCase):
         with urlopen(f"{self.live_server_url}/static/blog/style.css") as response:
             self.assertEqual(response.status, 200)
             self.assertIn(b".codeverse-nav", response.read())
+
+
+class DemoContentCommandTests(TestCase):
+    def test_seed_command_creates_six_visible_posts_once(self):
+        call_command("seed_demo_content", stdout=StringIO())
+        call_command("seed_demo_content", stdout=StringIO())
+
+        posts = Post.objects.filter(author__username="codeverse-demo-author")
+        self.assertEqual(posts.count(), 6)
+        self.assertFalse(posts.first().author.is_active)
+        self.assertFalse(posts.first().author.has_usable_password())
+
+        response = self.client.get(reverse("home"))
+        for post in posts:
+            self.assertContains(response, post.title)
 
 
 class CodeVerseFlowTests(TestCase):
