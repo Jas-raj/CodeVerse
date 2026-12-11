@@ -216,7 +216,7 @@ Docker uses its own `codeverse-data` volume for the database and uploads, **not*
 
 ## Optional: Render portfolio demo with SQLite
 
-The root `render.yaml` defines a Render Blueprint for a **disposable portfolio demo**. Its `django_app/build.sh` installs dependencies and collects static files; the service start command runs migrations, seeds seven sample posts (including a custom cover image), and then launches Gunicorn. It keeps SQLite and serves collected static files with WhiteNoise.
+The root `render.yaml` defines a Render Blueprint for a **disposable portfolio demo**. Its `django_app/build.sh` installs dependencies and collects static files; the Blueprint start command runs migrations, seeds seven sample posts (including a custom cover image), and then launches Gunicorn. If the Render service is Docker-based, the `django_app/Dockerfile` runs the same startup steps; Docker service settings do not use the Blueprint's `startCommand`. Both configurations keep SQLite and serve collected static files with WhiteNoise.
 
 1. Push the project to GitHub. In Render, choose **New > Blueprint**, connect `Jas-raj/CodeVerse`, select `main`, and apply the Blueprint.
 2. The service uses `django_app` as its root directory. Render generates `DJANGO_SECRET_KEY`; production mode is enabled and debug mode is disabled. The app adds Render's exact service hostname to its allowed hosts and CSRF trusted origins.
