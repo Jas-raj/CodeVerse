@@ -60,6 +60,9 @@ def home(request):
         if not request.user.is_authenticated:
             return redirect_to_login(request.get_full_path())
         posts = posts.filter(author=request.user)
+    categories = Category.objects.filter(post__isnull=False)
+    if mine:
+        categories = categories.filter(post__author=request.user)
     category_id = request.GET.get("category")
     category = None
     if category_id:
@@ -68,7 +71,7 @@ def home(request):
         category = get_object_or_404(Category, pk=category_id)
         posts = posts.filter(category=category)
     return render(request, "blog/home.html", {
-        "posts": posts, "categories": Category.objects.all(), "selected_category": category, "mine": mine,
+        "posts": posts, "categories": categories.distinct(), "selected_category": category, "mine": mine,
     })
 
 

@@ -1,4 +1,8 @@
+from pathlib import Path
+
 from django.contrib.auth import get_user_model
+from django.core.files.base import ContentFile
+from django.core.files.storage import default_storage
 from django.core.management.base import BaseCommand, CommandError
 
 from blog.models import Category, Post
@@ -6,6 +10,8 @@ from blog.models import Category, Post
 
 DEMO_AUTHOR_USERNAME = "codeverse-demo-author"
 DEMO_AUTHOR_EMAIL = "demo@codeverse.invalid"
+DEMO_IMAGE_NAME = "images/28a3c5a9f38a4ae0a061b7841799f2d1.jpg"
+DEMO_IMAGE_SOURCE = "demo-web-design.jpg"
 
 DEMO_POSTS = (
     {
@@ -113,11 +119,32 @@ DEMO_POSTS = (
         ),
         "code": "git status\ngit diff --check\ngit add path/to/related-files\ngit commit -m \"Describe the change\"",
     },
+    {
+        "category": "Web Development",
+        "description": "A visual introduction to responsive page layouts.",
+        "title": "Designing a Page That Adapts to Every Screen",
+        "content": (
+            "A responsive page rearranges its content to suit the space available. Start "
+            "with a clear reading order, use flexible widths, and let a grid move from one "
+            "column on a phone to several columns on a larger screen.\n\n"
+            "The best check is to try the page at different viewport sizes. Make sure text "
+            "stays readable, controls remain easy to reach, and images do not force the page "
+            "to scroll sideways."
+        ),
+        "code": (
+            ".post-grid {\n"
+            "    display: grid;\n"
+            "    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));\n"
+            "    gap: 1.5rem;\n"
+            "}"
+        ),
+        "image": DEMO_IMAGE_NAME,
+    },
 )
 
 
 class Command(BaseCommand):
-    help = "Create six repeatable sample posts for the public demo."
+    help = "Create repeatable sample posts for the public demo."
 
     def handle(self, *args, **options):
         User = get_user_model()
@@ -142,6 +169,7 @@ class Command(BaseCommand):
             author.set_unusable_password()
             author.save(update_fields=["password"])
 
+        image_name = self.ensure_demo_image()
         created_count = 0
         for item in DEMO_POSTS:
             category, _ = Category.objects.get_or_create(
@@ -155,8 +183,20 @@ class Command(BaseCommand):
                     "category": category,
                     "content": item["content"],
                     "code": item["code"],
+                    "image": image_name if item.get("image") else "",
                 },
             )
             created_count += int(was_created)
 
         self.stdout.write(f"Demo content ready: {created_count} posts added.")
+
+    def ensure_demo_image(self):
+        if default_storage.exists(DEMO_IMAGE_NAME):
+            return DEMO_IMAGE_NAME
+
+        source_path = Path(__file__).resolve().parents[2] / "static" / "blog" / DEMO_IMAGE_SOURCE
+        if not source_path.is_file():
+            raise CommandError(f"Demo image is missing: {source_path}")
+
+        with source_path.open("rb") as source:
+            return default_storage.save(DEMO_IMAGE_NAME, ContentFile(source.read()))

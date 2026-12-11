@@ -32,18 +32,58 @@ class StylesheetTests(StaticLiveServerTestCase):
 
 
 class DemoContentCommandTests(TestCase):
-    def test_seed_command_creates_six_visible_posts_once(self):
-        call_command("seed_demo_content", stdout=StringIO())
-        call_command("seed_demo_content", stdout=StringIO())
+    def test_seed_command_creates_seven_visible_posts_once(self):
+        with TemporaryDirectory() as media, override_settings(MEDIA_ROOT=media):
+            call_command("seed_demo_content", stdout=StringIO())
+            call_command("seed_demo_content", stdout=StringIO())
 
-        posts = Post.objects.filter(author__username="codeverse-demo-author")
-        self.assertEqual(posts.count(), 6)
-        self.assertFalse(posts.first().author.is_active)
-        self.assertFalse(posts.first().author.has_usable_password())
+            posts = Post.objects.filter(author__username="codeverse-demo-author")
+            self.assertEqual(posts.count(), 7)
+            self.assertFalse(posts.first().author.is_active)
+            self.assertFalse(posts.first().author.has_usable_password())
 
-        response = self.client.get(reverse("home"))
-        for post in posts:
-            self.assertContains(response, post.title)
+            image_post = posts.get(title="Designing a Page That Adapts to Every Screen")
+            self.assertTrue(image_post.image)
+            image_response = self.client.get(image_post.image.url)
+            self.assertEqual(image_response.status_code, 200)
+            self.assertEqual(image_response["Content-Type"], "image/jpeg")
+            image_response.close()
+
+            response = self.client.get(reverse("home"))
+            for post in posts:
+                self.assertContains(response, post.title)
+            self.assertNotContains(response, "Data Structures")
+            self.assertNotContains(response, "HTML/CSS/")
+
+    def test_seeded_posts_work_with_category_and_mine_filters(self):
+        with TemporaryDirectory() as media, override_settings(MEDIA_ROOT=media):
+            call_command("seed_demo_content", stdout=StringIO())
+            posts = Post.objects.filter(author__username="codeverse-demo-author")
+            all_titles = set(posts.values_list("title", flat=True))
+
+            for category in Category.objects.filter(post__author__username="codeverse-demo-author").distinct():
+                matching_titles = set(posts.filter(category=category).values_list("title", flat=True))
+                response = self.client.get(reverse("home"), {"category": category.pk})
+                for title in matching_titles:
+                    self.assertContains(response, title)
+                for title in all_titles - matching_titles:
+                    self.assertNotContains(response, title)
+
+            user = User.objects.create_user(username="reader", password="Safe-password-456!")
+            python_category = Category.objects.get(name="Python")
+            own_post = Post.objects.create(
+                author=user, category=python_category, title="My Python Notes", content="My post."
+            )
+            self.client.force_login(user)
+            response = self.client.get(reverse("home"), {
+                "mine": "1",
+                "category": python_category.pk,
+            })
+            self.assertContains(response, own_post.title)
+            self.assertNotContains(response, "Python Lists and Tuples: Pick the Right Sequence")
+            self.assertNotContains(response, "Designing a Page That Adapts to Every Screen")
+            self.assertContains(response, f'href="?category={python_category.pk}&amp;mine=1"')
+            self.assertEqual(list(response.context["categories"]), [python_category])
 
 
 class CodeVerseFlowTests(TestCase):

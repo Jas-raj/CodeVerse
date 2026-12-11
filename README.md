@@ -216,13 +216,13 @@ Docker uses its own `codeverse-data` volume for the database and uploads, **not*
 
 ## Optional: Render portfolio demo with SQLite
 
-The root `render.yaml` defines a Render Blueprint for a **disposable portfolio demo**. Its `django_app/build.sh` installs dependencies and collects static files; the service start command runs migrations against the runtime SQLite database before launching Gunicorn. It keeps SQLite and serves collected static files with WhiteNoise.
+The root `render.yaml` defines a Render Blueprint for a **disposable portfolio demo**. Its `django_app/build.sh` installs dependencies and collects static files; the service start command runs migrations, seeds seven sample posts (including a custom cover image), and then launches Gunicorn. It keeps SQLite and serves collected static files with WhiteNoise.
 
 1. Push the project to GitHub. In Render, choose **New > Blueprint**, connect `Jas-raj/CodeVerse`, select `main`, and apply the Blueprint.
 2. The service uses `django_app` as its root directory. Render generates `DJANGO_SECRET_KEY`; production mode is enabled and debug mode is disabled. The app adds Render's exact service hostname to its allowed hosts and CSRF trusted origins.
-3. Open the service's `onrender.com` URL and verify signup, login and static styling.
+3. Open the service's `onrender.com` URL to browse the sample posts and test category filters. After signing in, the **Posts by me** filter shows posts created by that account.
 
-This Blueprint uses Render's **Free** plan. Its filesystem is ephemeral: the SQLite database and uploaded media can be lost when the service spins down, restarts or redeploys. The startup command runs migrations to create a fresh database. Do not use this deployment for real users or data you need to keep. Free Render services do not provide Shell access, so you cannot create a Django superuser there; normal signup works, but `/admin/` will not have an admin account.
+This Blueprint uses Render's **Free** plan. Its filesystem is ephemeral: the SQLite database and uploaded media can be lost when the service spins down, restarts or redeploys. The startup command recreates the seven sample posts and the custom cover image when needed, but visitor accounts and posts may be lost. Do not use this deployment for real users or data you need to keep. Free Render services do not provide Shell access, so you cannot create a Django superuser there; normal signup works, but `/admin/` will not have an admin account.
 
 For retained SQLite data, Render requires a paid service with a persistent disk. Mount the disk at `/var/data`, set `CODEVERSE_DB_PATH=/var/data/db.sqlite3` and `CODEVERSE_MEDIA_ROOT=/var/data/media`, and create the admin with `python manage.py createsuperuser` from the service Shell. Keep a single service instance and maintain private backups; SQLite on a local disk is not suitable for scaling to multiple instances.
 
