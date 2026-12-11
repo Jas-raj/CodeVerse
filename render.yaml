@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: codeverse-demo
+    runtime: python
+    plan: free
+    rootDir: django_app
+    buildCommand: bash build.sh
+    startCommand: python manage.py migrate && exec gunicorn codeverse.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.4
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_PRODUCTION
+        value: "true"

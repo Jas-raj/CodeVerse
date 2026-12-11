@@ -10,7 +10,7 @@ CodeVerse is a blogging website built with Python, Django, Bootstrap and SQLite.
 - [Testing guide](TESTING.md): automated tests and a manual feature checklist.
 - [Django directory guide](django_app/README.md): quick links when working inside the app.
 
-> **Important for a new clone:** At the time this guide was written, the Django application and some other changes existed only in the working tree and were not committed. A fresh clone contains only changes that have been committed and pushed to the branch you clone. If `django_app\manage.py` is missing after cloning, obtain the current project changes from the repository owner before continuing. This documentation does not mean they have been pushed.
+> **Important for a new clone:** The Django replacement and Render configuration are in the current local working tree. A fresh GitHub clone will not include them until the pending commits have been pushed. Confirm that `django_app\manage.py` exists and that you have the intended commit before continuing.
 
 ## 1. What you need
 
@@ -213,6 +213,20 @@ docker compose up --build
 ```
 
 Docker uses its own `codeverse-data` volume for the database and uploads, **not** the host's default SQLite file. The commands above change that volume; back up existing volume data before migrating it. Stop with `Ctrl+C`. Do not remove the volume if you want to keep its data. Compose passes the optional email settings into the container; Docker administrators can inspect its environment, including credentials. Use only a trusted local machine. Compose defaults to `DJANGO_DEBUG=true` for local development; it is configurable but is not a production deployment.
+
+## Optional: Render portfolio demo with SQLite
+
+The root `render.yaml` defines a Render Blueprint for a **disposable portfolio demo**. Its `django_app/build.sh` installs dependencies and collects static files; the service start command runs migrations against the runtime SQLite database before launching Gunicorn. It keeps SQLite and serves collected static files with WhiteNoise.
+
+1. Push the project to GitHub. In Render, choose **New > Blueprint**, connect `Jas-raj/CodeVerse`, select `main`, and apply the Blueprint.
+2. The service uses `django_app` as its root directory. Render generates `DJANGO_SECRET_KEY`; production mode is enabled and debug mode is disabled. The app adds Render's exact service hostname to its allowed hosts and CSRF trusted origins.
+3. Open the service's `onrender.com` URL and verify signup, login and static styling.
+
+This Blueprint uses Render's **Free** plan. Its filesystem is ephemeral: the SQLite database and uploaded media can be lost when the service spins down, restarts or redeploys. The startup command runs migrations to create a fresh database. Do not use this deployment for real users or data you need to keep. Free Render services do not provide Shell access, so you cannot create a Django superuser there; normal signup works, but `/admin/` will not have an admin account.
+
+For retained SQLite data, Render requires a paid service with a persistent disk. Mount the disk at `/var/data`, set `CODEVERSE_DB_PATH=/var/data/db.sqlite3` and `CODEVERSE_MEDIA_ROOT=/var/data/media`, and create the admin with `python manage.py createsuperuser` from the service Shell. Keep a single service instance and maintain private backups; SQLite on a local disk is not suitable for scaling to multiple instances.
+
+This is a public demonstration setup, not a fully hardened production deployment. Review abuse protection, backups, email settings and the hosting provider's limits before inviting real users.
 
 ## Production security setting
 

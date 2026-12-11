@@ -16,6 +16,7 @@ from django.core import mail
 from django.core.exceptions import ImproperlyConfigured
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import IntegrityError, connection
+from django.templatetags.static import static
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
@@ -129,7 +130,7 @@ class CodeVerseFlowTests(TestCase):
         self.assertNotContains(response, "Java post")
         self.assertContains(response, f'href="?category={self.category.pk}" aria-current="page"')
         self.assertContains(response, "Welcome To CodeVerse")
-        self.assertContains(response, "/static/blog/style.css")
+        self.assertContains(response, static("blog/style.css"))
 
         self.client.force_login(self.user)
         response = self.client.get(reverse("home"))
@@ -389,7 +390,7 @@ class CodeVerseFlowTests(TestCase):
     def test_default_image_and_unconfigured_contact_form(self):
         post = Post.objects.create(author=self.user, title="No image", content="Text")
         for url in (reverse("home"), reverse("post_detail", args=[post.pk])):
-            self.assertContains(self.client.get(url), "/static/blog/default-post.jpg")
+            self.assertContains(self.client.get(url), static("blog/default-post.jpg"))
         response = self.client.get(reverse("contact"))
         for label in ("Your Name", "Your Email", "Subject", "Message", "Contact delivery is unavailable"):
             self.assertContains(response, label)
