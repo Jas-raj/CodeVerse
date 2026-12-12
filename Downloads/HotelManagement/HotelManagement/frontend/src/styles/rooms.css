@@ -1,0 +1,727 @@
+
+/* =========================================
+   GRANDSTAY - PREMIUM ROOM MANAGEMENT
+   ========================================= */
+
+.gs-rooms-page,
+.gs-rooms-page * {
+  box-sizing: border-box;
+}
+
+.gs-rooms-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  padding: 28px;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+/* Header */
+
+.gs-rooms-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.gs-rooms-header h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.gs-rooms-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.gs-rooms-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Statistics */
+
+.gs-rooms-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.gs-rooms-cleaning-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.gs-rooms-cleaning-summary > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gs-rooms-cleaning-summary a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Search and filters */
+
+.gs-rooms-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.gs-rooms-search {
+  display: flex;
+  align-items: center;
+  flex: 1 1 200px;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text-secondary);
+}
+
+.gs-rooms-search input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.gs-rooms-search:focus-within {
+  border-color: var(--gold);
+}
+
+.gs-rooms-toolbar select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.gs-rooms-clear {
+  padding: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.gs-rooms-view-toggle {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--background);
+}
+
+.gs-rooms-view-toggle button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.gs-rooms-view-toggle button.active {
+  background: var(--gold);
+  color: #0f172a;
+}
+
+.gs-rooms-results {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* Room grid */
+
+.gs-rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Photographic room cards */
+
+.gs-room-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.gs-room-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.gs-room-image-wrapper {
+  position: relative;
+  height: 205px;
+  overflow: hidden;
+  background: #24334b;
+}
+
+.gs-room-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.gs-room-card:hover .gs-room-image {
+  transform: scale(1.05);
+}
+
+.gs-room-image-wrapper::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 55%,
+    rgba(15, 23, 42, 0.5)
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.gs-room-image-wrapper > .gs-room-status {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+}
+
+.gs-room-type-label {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  z-index: 1;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 30px;
+  background: rgba(15, 23, 42, 0.65);
+  color: #ffffff;
+  font-size: 11px;
+  backdrop-filter: blur(8px);
+}
+
+/* Availability badges */
+
+.gs-room-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gs-room-status-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.gs-room-status-available {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.gs-room-status-occupied {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.gs-room-status-maintenance {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Room details */
+
+.gs-room-card-content {
+  padding: 22px;
+}
+
+.gs-room-card-heading h3 {
+  margin: 0 0 9px;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.gs-room-card-heading p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.gs-room-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 22px 0;
+}
+
+.gs-room-price strong {
+  color: #a87932;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.gs-room-price span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.gs-room-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.gs-room-cleaning {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gs-room-clean {
+  color: #047857;
+}
+
+.gs-room-dirty {
+  color: #b45309;
+}
+
+/* Room actions */
+
+.gs-room-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.gs-room-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.gs-room-icon-button:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--text-primary);
+}
+
+.gs-room-delete {
+  color: #dc2626;
+}
+
+.gs-room-delete:hover:not(:disabled) {
+  border-color: #dc2626;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.gs-room-icon-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gs-room-housekeeping-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 11px;
+  border: 1px solid rgba(217, 119, 6, 0.25);
+  border-radius: 8px;
+  background: rgba(217, 119, 6, 0.08);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Table view */
+
+.gs-rooms-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+}
+
+.gs-rooms-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.gs-rooms-table th {
+  padding: 17px;
+  background: var(--surface-hover);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gs-rooms-table td {
+  padding: 15px 17px;
+  border-top: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.gs-rooms-table tr:hover td {
+  background: var(--surface-hover);
+}
+
+.gs-rooms-table-room {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gs-rooms-table-room img {
+  width: 65px;
+  height: 46px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* Add/Edit room dialog */
+
+.gs-room-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(500px, calc(100% - 32px));
+  max-height: 90dvh;
+  overflow-y: auto;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+}
+
+.gs-room-dialog::backdrop {
+  background: rgba(8, 15, 30, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.gs-room-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.gs-room-modal-header h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.gs-room-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+}
+
+.gs-room-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.gs-room-form-image {
+  display: block;
+  width: 100%;
+  height: 155px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.gs-room-form-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.gs-room-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+/* Messages and empty states */
+
+.gs-rooms-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.gs-rooms-message span {
+  flex: 1;
+}
+
+.gs-rooms-message button {
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.gs-rooms-error {
+  border-color: rgba(220, 38, 38, 0.3);
+  background: rgba(220, 38, 38, 0.08);
+  color: #b91c1c;
+}
+
+.gs-rooms-success {
+  border-color: rgba(5, 150, 105, 0.3);
+  background: rgba(5, 150, 105, 0.08);
+  color: #047857;
+}
+
+.gs-rooms-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 300px;
+  padding: 30px;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.gs-rooms-empty h3,
+.gs-rooms-empty p {
+  margin: 0;
+}
+
+.gs-rooms-empty > svg {
+  color: var(--gold);
+}
+
+.gs-rooms-spin {
+  animation: gsRoomsSpin 900ms linear infinite;
+}
+
+@keyframes gsRoomsSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.gs-rooms-page button:focus-visible,
+.gs-rooms-page a:focus-visible,
+.gs-rooms-page select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Dark mode */
+
+[data-theme="dark"] .gs-room-price strong {
+  color: #e0bf85;
+}
+
+[data-theme="dark"] .gs-room-clean,
+[data-theme="dark"] .gs-rooms-success {
+  color: #34d399;
+}
+
+[data-theme="dark"] .gs-room-dirty {
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .gs-room-delete,
+[data-theme="dark"] .gs-rooms-error {
+  color: #fca5a5;
+}
+
+/* Responsive design */
+
+@media (max-width: 1400px) {
+  .gs-rooms-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .gs-rooms-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gs-rooms-page {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .gs-rooms-page {
+    padding: 16px;
+    gap: 18px;
+  }
+
+  .gs-rooms-header h1 {
+    font-size: 27px;
+  }
+
+  .gs-rooms-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gs-rooms-toolbar {
+    align-items: stretch;
+  }
+
+  .gs-rooms-search {
+    flex-basis: 100%;
+  }
+
+  .gs-rooms-toolbar select {
+    flex: 1 1 130px;
+  }
+
+  .gs-room-image-wrapper {
+    height: 230px;
+  }
+
+  .gs-rooms-cleaning-summary a {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .gs-rooms-stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-room-card,
+  .gs-room-image {
+    transition: none;
+  }
+
+  .gs-room-card:hover,
+  .gs-room-card:hover .gs-room-image {
+    transform: none;
+  }
+
+  .gs-rooms-spin {
+    animation: none;
+  }
+}

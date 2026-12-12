@@ -1,0 +1,576 @@
+
+/* ======================================================
+   GRANDSTAY HOTEL MANAGEMENT SYSTEM
+   GLOBAL MICRO-INTERACTIONS
+   ====================================================== */
+
+
+/* ======================================================
+   1. ANIMATION VARIABLES
+   ====================================================== */
+
+:root {
+    --gs-interaction-fast: 120ms;
+    --gs-interaction-normal: 200ms;
+    --gs-interaction-card: 220ms;
+    --gs-interaction-image: 350ms;
+
+    --gs-interaction-ease:
+        cubic-bezier(0.22, 1, 0.36, 1);
+
+    --gs-hover-gold: #b58e50;
+    --gs-hover-surface: #faf5eb;
+
+    --gs-button-hover-shadow:
+        0 5px 14px rgba(15, 23, 42, 0.12);
+
+    --gs-card-hover-shadow:
+        0 10px 28px rgba(15, 23, 42, 0.10);
+}
+
+
+/* ======================================================
+   2. BUTTON TRANSITIONS
+   ====================================================== */
+
+.gs-app-layout :is(
+    .primary-button,
+    .secondary-button,
+    .danger-button,
+    .gs-button,
+    .gs-btn,
+    .gs-room-btn,
+    .gs-customer-btn,
+    .gs-payment-btn,
+    .gs-employee-btn,
+    .gs-department-btn,
+    .gs-driver-btn,
+    .hk-btn
+) {
+    transition:
+        background-color var(--gs-interaction-normal) ease,
+        border-color var(--gs-interaction-normal) ease,
+        color var(--gs-interaction-normal) ease,
+        box-shadow var(--gs-interaction-normal) ease,
+        transform var(--gs-interaction-fast) ease;
+}
+
+
+/* ======================================================
+   3. ICON BUTTON TRANSITIONS
+   ====================================================== */
+
+.gs-app-layout :is(
+    .icon-button,
+    .action-button,
+    .gs-booking-action,
+    .gs-room-action-button,
+    .gs-customer-action-button,
+    .gs-payment-action-button,
+    .gs-employee-action-button,
+    .gs-department-action-button,
+    .gs-driver-action-button,
+    .hk-icon-button
+) {
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        box-shadow 180ms ease,
+        transform 120ms ease;
+}
+
+
+/* ======================================================
+   4. BUTTON PRESS ANIMATION
+   ====================================================== */
+
+.gs-app-layout :is(
+    .primary-button,
+    .secondary-button,
+    .danger-button,
+    .gs-button,
+    .gs-btn,
+    .gs-room-btn,
+    .gs-customer-btn,
+    .gs-payment-btn,
+    .gs-employee-btn,
+    .gs-department-btn,
+    .gs-driver-btn,
+    .hk-btn,
+    .gs-booking-action,
+    .gs-driver-action-button,
+    .hk-icon-button
+):not(:disabled):not([aria-disabled="true"]):active {
+    transform: scale(0.97);
+}
+
+
+/* ======================================================
+   5. DISABLED BUTTON PROTECTION
+   ====================================================== */
+
+.gs-app-layout button:disabled,
+.gs-app-layout button[aria-disabled="true"] {
+    cursor: not-allowed;
+}
+
+
+/* ======================================================
+   6. MANAGEMENT CARD TRANSITIONS
+   ====================================================== */
+
+.gs-app-layout :is(
+    .gs-room-card,
+    .gs-customer-card,
+    .gs-employee-card,
+    .gs-department-card,
+    .gs-driver-card,
+    .gs-booking-room-card,
+    .hk-task-card
+) {
+    transition:
+        transform var(--gs-interaction-card)
+            var(--gs-interaction-ease),
+        box-shadow var(--gs-interaction-card) ease,
+        border-color var(--gs-interaction-card) ease;
+}
+
+
+/* ======================================================
+   7. STATISTICS CARD TRANSITIONS
+   ====================================================== */
+
+/*
+   Do not override transforms on StatCard components
+   already animated using Motion for React.
+*/
+
+.gs-app-layout :is(
+    .gs-stat-card,
+    .stat-card,
+    .gs-driver-stat-card,
+    .gs-employee-stat-card,
+    .gs-department-stat-card,
+    .hk-stat-card
+) {
+    transition:
+        box-shadow var(--gs-interaction-card) ease,
+        border-color var(--gs-interaction-card) ease;
+}
+
+
+/* ======================================================
+   8. ROOM IMAGE TRANSITIONS
+   ====================================================== */
+
+.gs-app-layout :is(
+    .gs-room-card-image,
+    .gs-room-image,
+    .gs-booking-room-image
+) {
+    overflow: hidden;
+}
+
+.gs-app-layout :is(
+    .gs-room-card-image,
+    .gs-room-image,
+    .gs-booking-room-image
+) img {
+    transition:
+        transform var(--gs-interaction-image)
+        var(--gs-interaction-ease);
+}
+
+
+/* ======================================================
+   9. SIDEBAR NAVIGATION TRANSITIONS
+   ====================================================== */
+
+:is(
+    .gs-app-sidebar,
+    .gs-mobile-sidebar-content
+) :is(a, button) {
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease;
+}
+
+
+/* ======================================================
+   10. TABLE ROW TRANSITIONS
+   ====================================================== */
+
+.gs-app-content :is(
+    .management-table,
+    .booking-table,
+    .gs-rooms-table,
+    .gs-bookings-table,
+    .gs-customers-table,
+    .gs-payments-table,
+    .gs-employees-table,
+    .gs-departments-table,
+    .gs-driver-table,
+    .gs-audit-table,
+    .gs-reports-table,
+    .hk-table
+) tbody td {
+    transition: background-color 150ms ease;
+}
+
+
+/* ======================================================
+   11. INPUT FIELD TRANSITIONS
+   ====================================================== */
+
+.gs-app-layout :is(
+    input:not([type="checkbox"]):not([type="radio"])
+        :not([type="hidden"]),
+    select,
+    textarea
+) {
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease;
+}
+
+
+/* ======================================================
+   12. VIEW SWITCHER TRANSITIONS
+   ====================================================== */
+
+.gs-app-layout :is(
+    .gs-room-view-switch,
+    .gs-customer-view-switch,
+    .gs-employee-view-switch,
+    .gs-department-view-switch,
+    .gs-driver-view-switch,
+    .hk-view-switch
+) button {
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+
+/* ======================================================
+   13. HOVER EFFECTS
+   ====================================================== */
+
+/*
+   Enable hover animations only on devices with
+   a fine pointer and genuine hover support.
+*/
+
+@media (hover: hover) and (pointer: fine) {
+
+
+    /* Primary and secondary button elevation */
+
+    .gs-app-layout :is(
+        .primary-button,
+        .secondary-button,
+        .gs-button,
+        .gs-btn,
+        .gs-room-btn,
+        .gs-customer-btn,
+        .gs-payment-btn,
+        .gs-employee-btn,
+        .gs-department-btn,
+        .gs-driver-btn,
+        .hk-btn
+    ):not(:disabled)
+     :not([aria-disabled="true"]) {
+        /* Existing component colors are preserved. */
+    }
+
+
+    .gs-app-layout :is(
+        .primary-button,
+        .secondary-button,
+        .gs-button,
+        .gs-btn,
+        .gs-room-btn,
+        .gs-customer-btn,
+        .gs-payment-btn,
+        .gs-employee-btn,
+        .gs-department-btn,
+        .gs-driver-btn,
+        .hk-btn
+    ):not(:disabled):not([aria-disabled="true"]):hover {
+        transform: translateY(-2px);
+
+        box-shadow: var(--gs-button-hover-shadow);
+    }
+
+
+    /* Gold primary buttons */
+
+    .gs-app-layout :is(
+        .primary-button,
+        .gs-button-primary,
+        .gs-driver-btn-primary,
+        .hk-btn-gold
+    ):not(:disabled):not([aria-disabled="true"]):hover {
+        background-color: var(--gs-hover-gold);
+    }
+
+
+    /* Icon button feedback */
+
+    .gs-app-layout :is(
+        .icon-button,
+        .gs-booking-action,
+        .gs-room-action-button,
+        .gs-customer-action-button,
+        .gs-employee-action-button,
+        .gs-department-action-button,
+        .gs-driver-action-button,
+        .hk-icon-button
+    ):not(:disabled):not([aria-disabled="true"]):hover {
+        box-shadow: 0 3px 8px rgba(15, 23, 42, 0.10);
+    }
+
+
+    /* Management card elevation */
+
+    .gs-app-layout :is(
+        .gs-room-card,
+        .gs-customer-card,
+        .gs-employee-card,
+        .gs-department-card,
+        .gs-driver-card,
+        .hk-task-card
+    ):hover {
+        transform: translateY(-4px);
+
+        box-shadow: var(--gs-card-hover-shadow);
+
+        border-color: rgba(201, 166, 107, 0.55);
+    }
+
+
+    /* Statistics card elevation without transform */
+
+    .gs-app-layout :is(
+        .gs-stat-card,
+        .stat-card,
+        .gs-driver-stat-card,
+        .gs-employee-stat-card,
+        .gs-department-stat-card,
+        .hk-stat-card
+    ):hover {
+        box-shadow: var(--gs-card-hover-shadow);
+    }
+
+
+    /* Booking room selection card */
+
+    .gs-app-layout .gs-booking-room-card:hover {
+        box-shadow: var(--gs-card-hover-shadow);
+    }
+
+
+    /* Room image zoom */
+
+    .gs-app-layout :is(
+        .gs-room-card,
+        .gs-booking-room-card
+    ):hover :is(
+        .gs-room-card-image,
+        .gs-room-image,
+        .gs-booking-room-image
+    ) img {
+        transform: scale(1.035);
+    }
+
+
+    /* Sidebar navigation */
+
+    :is(
+        .gs-app-sidebar,
+        .gs-mobile-sidebar-content
+    ) a:not(.active)
+       :not([aria-current="page"]) {
+        /* Active navigation styling remains unchanged. */
+    }
+
+    :is(
+        .gs-app-sidebar,
+        .gs-mobile-sidebar-content
+    ) a:not(.active):not([aria-current="page"]):hover {
+        background-color: rgba(201, 166, 107, 0.10);
+    }
+
+
+    /* Table row highlighting */
+
+    .gs-app-content :is(
+        .management-table,
+        .booking-table,
+        .gs-rooms-table,
+        .gs-bookings-table,
+        .gs-customers-table,
+        .gs-payments-table,
+        .gs-employees-table,
+        .gs-departments-table,
+        .gs-driver-table,
+        .gs-audit-table,
+        .gs-reports-table,
+        .hk-table
+    ) tbody tr:not(.overdue-row)
+              :not([aria-selected="true"]) {
+        /* Preserve existing semantic row styling. */
+    }
+
+    .gs-app-content :is(
+        .management-table,
+        .booking-table,
+        .gs-rooms-table,
+        .gs-bookings-table,
+        .gs-customers-table,
+        .gs-payments-table,
+        .gs-employees-table,
+        .gs-departments-table,
+        .gs-driver-table,
+        .gs-audit-table,
+        .gs-reports-table,
+        .hk-table
+    ) tbody tr:not(.overdue-row):not(
+        [aria-selected="true"]
+    ):hover > td {
+        background-color: var(--gs-hover-surface);
+    }
+
+
+    /* Keep pressed buttons below their hover position */
+
+    .gs-app-layout :is(
+        .primary-button,
+        .secondary-button,
+        .gs-button,
+        .gs-btn,
+        .gs-driver-btn,
+        .hk-btn
+    ):not(:disabled):not([aria-disabled="true"]):active {
+        transform: scale(0.97);
+
+        box-shadow: none;
+    }
+
+}
+
+
+/* ======================================================
+   14. KEYBOARD ACCESSIBILITY
+   ====================================================== */
+
+.gs-app-layout :is(
+    button,
+    a,
+    input,
+    select,
+    textarea,
+    [tabindex="0"]
+):focus-visible {
+    outline: 2px solid var(--gs-hover-gold);
+
+    outline-offset: 3px;
+}
+
+
+/* ======================================================
+   15. FOCUS WITHIN CARDS
+   ====================================================== */
+
+.gs-app-layout :is(
+    .gs-room-card,
+    .gs-customer-card,
+    .gs-employee-card,
+    .gs-department-card,
+    .gs-driver-card,
+    .hk-task-card
+):focus-within {
+    border-color: rgba(201, 166, 107, 0.65);
+}
+
+
+/* ======================================================
+   16. TOUCH DEVICE SUPPORT
+   ====================================================== */
+
+@media (pointer: coarse) {
+
+    .gs-app-layout :is(
+        .primary-button,
+        .secondary-button,
+        .gs-button,
+        .gs-btn,
+        .gs-driver-btn,
+        .hk-btn
+    ):not(:disabled):not([aria-disabled="true"]):active {
+        opacity: 0.85;
+    }
+
+}
+
+
+/* ======================================================
+   17. REDUCED MOTION ACCESSIBILITY
+   ====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gs-app-layout :is(
+        button,
+        a,
+        input,
+        select,
+        textarea,
+        .gs-room-card,
+        .gs-customer-card,
+        .gs-employee-card,
+        .gs-department-card,
+        .gs-driver-card,
+        .gs-booking-room-card,
+        .gs-stat-card,
+        .stat-card,
+        .hk-task-card
+    ) {
+        transition: none !important;
+    }
+
+    .gs-app-layout :is(
+        button,
+        .gs-room-card,
+        .gs-customer-card,
+        .gs-employee-card,
+        .gs-department-card,
+        .gs-driver-card,
+        .gs-booking-room-card,
+        .hk-task-card
+    ):is(:hover, :active) {
+        transform: none !important;
+    }
+
+    .gs-app-layout :is(
+        .gs-room-card-image,
+        .gs-room-image,
+        .gs-booking-room-image
+    ) img {
+        transition: none !important;
+
+        transform: none !important;
+    }
+
+}
+
+
+/* ======================================================
+   END OF GLOBAL MICRO-INTERACTIONS
+   ====================================================== */
+
+   

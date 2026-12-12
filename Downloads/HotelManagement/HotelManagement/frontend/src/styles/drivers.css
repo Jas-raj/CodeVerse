@@ -1,0 +1,2116 @@
+
+/* ======================================================
+   GRANDSTAY — PREMIUM DRIVER MANAGEMENT
+====================================================== */
+
+
+/* ======================================================
+   1. PAGE VARIABLES AND LAYOUT
+====================================================== */
+
+.gs-drivers-page {
+    --driver-surface: var(--surface, #ffffff);
+    --driver-background: var(--background, #f8f5ef);
+    --driver-text: var(--text-primary, #14283c);
+    --driver-muted: var(--text-secondary, #64748b);
+    --driver-border: var(--border, #e2e8f0);
+    --driver-gold: var(--gold, #c9a66b);
+    --driver-navy: #14283c;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+    padding: 28px;
+    box-sizing: border-box;
+
+    color: var(--driver-text);
+    font-family: var(--font-body, "Inter", sans-serif);
+
+    container-type: inline-size;
+}
+
+.gs-drivers-page *,
+.gs-drivers-page *::before,
+.gs-drivers-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* ======================================================
+   2. PAGE HEADER
+====================================================== */
+
+.gs-drivers-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.gs-drivers-eyebrow {
+    color: #a17c42;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.gs-drivers-header h1 {
+    margin: 0 0 8px;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--driver-text);
+}
+
+.gs-drivers-header p {
+    margin: 0;
+    color: var(--driver-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.gs-drivers-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* ======================================================
+   3. BUTTONS
+====================================================== */
+
+.gs-driver-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+    padding: 10px 17px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    cursor: pointer;
+    transition: background 180ms ease,
+                border-color 180ms ease,
+                transform 180ms ease;
+}
+
+.gs-driver-btn-primary {
+    background: #c9a66b;
+    color: #14283c;
+    border-color: #c9a66b;
+}
+
+.gs-driver-btn-primary:hover:not(:disabled) {
+    background: #b58e50;
+    border-color: #b58e50;
+    transform: translateY(-1px);
+}
+
+.gs-driver-btn-secondary {
+    background: var(--surface, #ffffff);
+    color: var(--text-primary, #14283c);
+    border-color: var(--border, #e2e8f0);
+}
+
+.gs-driver-btn-secondary:hover:not(:disabled) {
+    background: var(--surface-hover, #f1f5f9);
+    border-color: #c9a66b;
+}
+
+.gs-driver-btn-danger {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.gs-driver-btn-danger:hover:not(:disabled) {
+    background: #b91c1c;
+}
+
+.gs-driver-btn:disabled,
+.gs-driver-action-button:disabled,
+.gs-driver-card-view-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ======================================================
+   4. STATISTICS CARDS
+====================================================== */
+
+.gs-driver-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.gs-driver-stat-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 22px;
+
+    background: var(--driver-surface);
+    border: 1px solid var(--driver-border);
+    border-radius: 15px;
+
+    box-shadow: var(
+        --shadow-sm,
+        0 2px 8px rgba(15, 23, 42, 0.04)
+    );
+
+    transition: transform 200ms ease,
+                box-shadow 200ms ease;
+}
+
+.gs-driver-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+.gs-driver-stat-content {
+    min-width: 0;
+}
+
+.gs-driver-stat-content p {
+    margin: 0 0 10px;
+    color: var(--driver-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.gs-driver-stat-content h2 {
+    margin: 0 0 8px;
+    color: var(--driver-text);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.gs-driver-stat-content small {
+    display: block;
+    color: var(--driver-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.gs-driver-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    border-radius: 12px;
+}
+
+.gs-driver-stat-icon.blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.gs-driver-stat-icon.green {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.gs-driver-stat-icon.orange {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.gs-driver-stat-icon.gray {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.gs-driver-stat-icon.gold {
+    background: #f7eddc;
+    color: #98723b;
+}
+
+
+/* ======================================================
+   5. ANALYTICS PANELS
+====================================================== */
+
+.gs-driver-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.gs-driver-chart-panel {
+    min-width: 0;
+    padding: 24px;
+
+    background: var(--driver-surface);
+    border: 1px solid var(--driver-border);
+    border-radius: 16px;
+
+    box-shadow: var(
+        --shadow-sm,
+        0 2px 8px rgba(15, 23, 42, 0.04)
+    );
+}
+
+.gs-driver-chart-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.gs-driver-chart-header h2 {
+    margin: 0 0 6px;
+    color: var(--driver-text);
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.gs-driver-chart-header p {
+    margin: 0;
+    color: var(--driver-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.gs-driver-chart {
+    width: 100%;
+    height: 280px;
+    min-width: 0;
+}
+
+.gs-driver-chart-wrapper {
+    width: 100%;
+    min-width: 0;
+}
+
+.gs-driver-chart-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 280px;
+
+    color: var(--driver-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.gs-driver-chart-tooltip {
+    padding: 12px 16px;
+    background: var(--surface, #ffffff);
+    color: var(--text-primary, #14283c);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.1);
+    font-size: 12px;
+}
+
+.gs-driver-chart-tooltip p {
+    margin: 6px 0 0;
+}
+
+
+/* ======================================================
+   6. FLEET AVAILABILITY OVERVIEW
+====================================================== */
+
+.gs-driver-availability-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 12px 0;
+}
+
+.gs-driver-availability-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.gs-driver-availability-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.gs-driver-availability-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--driver-text);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.gs-driver-availability-heading strong {
+    color: var(--driver-text);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.gs-driver-status-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.gs-driver-status-dot.available {
+    background: #16a34a;
+}
+
+.gs-driver-status-dot.busy {
+    background: #d97706;
+}
+
+.gs-driver-status-dot.off-duty {
+    background: #64748b;
+}
+
+.gs-driver-status-dot.unknown {
+    background: #94a3b8;
+}
+
+.gs-driver-progress {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--border, #e2e8f0);
+}
+
+.gs-driver-progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    transition: width 400ms ease;
+}
+
+.gs-driver-progress-available {
+    background: #16a34a;
+}
+
+.gs-driver-progress-busy {
+    background: #d97706;
+}
+
+.gs-driver-progress-off-duty {
+    background: #64748b;
+}
+
+.gs-driver-progress-unknown {
+    background: #94a3b8;
+}
+
+.gs-driver-availability-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-top: 18px;
+    padding: 14px;
+
+    background: var(--background, #f8f5ef);
+    border: 1px solid var(--driver-border);
+    border-radius: 10px;
+
+    color: var(--driver-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.gs-driver-availability-note svg {
+    color: #a17c42;
+    flex-shrink: 0;
+}
+
+
+/* ======================================================
+   7. DRIVER DIRECTORY
+====================================================== */
+
+.gs-driver-directory {
+    min-width: 0;
+    padding: 24px;
+
+    background: var(--driver-surface);
+    border: 1px solid var(--driver-border);
+    border-radius: 16px;
+
+    box-shadow: var(
+        --shadow-sm,
+        0 2px 8px rgba(15, 23, 42, 0.04)
+    );
+}
+
+.gs-driver-directory-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    margin-bottom: 22px;
+}
+
+.gs-driver-directory-header h2 {
+    margin: 0 0 6px;
+    color: var(--driver-text);
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.gs-driver-directory-header p {
+    margin: 0;
+    color: var(--driver-muted);
+    font-size: 13px;
+}
+
+.gs-driver-directory-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* ======================================================
+   8. CARD / TABLE VIEW SWITCH
+====================================================== */
+
+.gs-driver-view-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    padding: 4px;
+
+    background: var(--background, #f8f5ef);
+    border: 1px solid var(--driver-border);
+    border-radius: 10px;
+}
+
+.gs-driver-view-switch button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 9px 13px;
+
+    background: transparent;
+    color: var(--driver-muted);
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 180ms ease;
+}
+
+.gs-driver-view-switch button[aria-pressed="true"] {
+    background: var(--surface, #ffffff);
+    color: var(--driver-text);
+    border-color: var(--driver-border);
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
+}
+
+.gs-driver-view-switch button:hover {
+    color: var(--driver-text);
+}
+
+
+/* ======================================================
+   9. SEARCH AND FILTERS
+====================================================== */
+
+.gs-driver-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.gs-driver-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    flex: 1 1 240px;
+    min-width: 0;
+    min-height: 43px;
+    padding: 0 13px;
+
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--driver-border);
+    border-radius: 9px;
+
+    color: var(--driver-muted);
+}
+
+.gs-driver-search:focus-within {
+    border-color: #c9a66b;
+    box-shadow: 0 0 0 3px rgba(201, 166, 107, 0.13);
+}
+
+.gs-driver-search svg {
+    flex-shrink: 0;
+}
+
+.gs-driver-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 0;
+
+    background: transparent;
+    color: var(--driver-text);
+    border: none;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.gs-driver-search input::placeholder {
+    color: var(--driver-muted);
+}
+
+.gs-driver-filter-select {
+    min-width: 145px;
+    min-height: 43px;
+    max-width: 100%;
+
+    padding: 10px 12px;
+
+    background: var(--surface, #ffffff);
+    color: var(--driver-text);
+    border: 1px solid var(--driver-border);
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.gs-driver-filter-select:focus {
+    outline: none;
+    border-color: #c9a66b;
+    box-shadow: 0 0 0 3px rgba(201, 166, 107, 0.13);
+}
+
+.gs-driver-results-count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-bottom: 20px;
+
+    color: var(--driver-muted);
+    font-size: 12px;
+}
+
+.gs-driver-results-count strong {
+    color: var(--driver-text);
+}
+
+
+/* ======================================================
+   10. DRIVER CARD GRID
+====================================================== */
+
+.gs-driver-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+}
+
+.gs-driver-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    min-width: 0;
+    padding: 20px;
+
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 15px;
+
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+
+    transition: transform 200ms ease,
+                border-color 200ms ease,
+                box-shadow 200ms ease;
+}
+
+.gs-driver-card:hover {
+    transform: translateY(-3px);
+    border-color: #c9a66b;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.gs-driver-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.gs-driver-card-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    flex: 1 1 150px;
+    min-width: 0;
+}
+
+.gs-driver-card-profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.gs-driver-card-profile-info h3 {
+    margin: 0 0 5px;
+
+    color: var(--text-primary, #14283c);
+    font-size: 16px;
+    font-weight: 700;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gs-driver-card-profile-info p {
+    margin: 0 0 5px;
+
+    color: var(--text-secondary, #64748b);
+    font-size: 11px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.gs-driver-reference {
+    color: var(--text-secondary, #64748b);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+}
+
+
+/* ======================================================
+   11. DRIVER AVATAR
+====================================================== */
+
+.gs-driver-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    background: linear-gradient(
+        135deg,
+        #f7eddc,
+        #ead8b9
+    );
+
+    color: #98723b;
+    border: 1px solid rgba(201, 166, 107, 0.3);
+    border-radius: 50%;
+
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.gs-driver-avatar-normal {
+    width: 50px;
+    height: 50px;
+    font-size: 17px;
+}
+
+.gs-driver-avatar-small {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+}
+
+.gs-driver-avatar-large {
+    width: 72px;
+    height: 72px;
+    font-size: 26px;
+}
+
+
+/* ======================================================
+   12. DRIVER STATUS BADGES
+====================================================== */
+
+.gs-driver-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: fit-content;
+    padding: 6px 11px;
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.gs-driver-status svg {
+    flex-shrink: 0;
+}
+
+.gs-driver-status-available {
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #bbf7d0;
+}
+
+.gs-driver-status-busy {
+    background: #fef3c7;
+    color: #b45309;
+    border-color: #fde68a;
+}
+
+.gs-driver-status-off-duty {
+    background: #e2e8f0;
+    color: #475569;
+    border-color: #cbd5e1;
+}
+
+.gs-driver-status-unknown {
+    background: #f1f5f9;
+    color: #64748b;
+    border-color: #e2e8f0;
+}
+
+.gs-driver-status-small {
+    padding: 4px 8px;
+    font-size: 11px;
+    gap: 4px;
+}
+
+
+/* ======================================================
+   13. PREMIUM VEHICLE PANEL
+====================================================== */
+
+.gs-driver-vehicle {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    min-width: 0;
+    padding: 20px;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #14283c 0%,
+        #29435b 100%
+    );
+
+    border: 1px solid rgba(201, 166, 107, 0.2);
+    border-radius: 12px;
+}
+
+.gs-driver-vehicle::after {
+    content: "";
+    position: absolute;
+    top: -55px;
+    right: -55px;
+
+    width: 150px;
+    height: 150px;
+
+    border: 25px solid rgba(201, 166, 107, 0.06);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.gs-driver-vehicle-heading {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-width: 0;
+}
+
+.gs-driver-vehicle-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    background: rgba(201, 166, 107, 0.12);
+    color: #c9a66b;
+    border-radius: 12px;
+}
+
+.gs-driver-vehicle-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.gs-driver-vehicle-label {
+    display: block;
+    margin-bottom: 6px;
+
+    color: #d8ba87;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.gs-driver-vehicle-info h3 {
+    margin: 0;
+
+    color: #ffffff;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ======================================================
+   14. VEHICLE REGISTRATION PLATE
+====================================================== */
+
+.gs-driver-vehicle-number {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: stretch;
+
+    width: fit-content;
+    max-width: 100%;
+    min-height: 39px;
+
+    background: #ffffff;
+    color: #14283c;
+    border: 2px solid #dbe1e8;
+    border-radius: 6px;
+
+    overflow: hidden;
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.gs-driver-plate-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    padding: 5px 8px;
+
+    background: #244c91;
+    color: #ffffff;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.gs-driver-plate-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    padding: 7px 12px;
+
+    color: #14283c;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+
+    overflow-wrap: anywhere;
+}
+
+.gs-driver-vehicle-number-compact {
+    min-height: 28px;
+    border-width: 1px;
+    box-shadow: none;
+}
+
+.gs-driver-vehicle-number-compact .gs-driver-plate-indicator {
+    padding: 4px 5px;
+    font-size: 8px;
+}
+
+.gs-driver-vehicle-number-compact .gs-driver-plate-text {
+    padding: 5px 8px;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+}
+
+
+/* ======================================================
+   15. CONTACT AND LOCATION
+====================================================== */
+
+.gs-driver-card-information {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.gs-driver-information-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.gs-driver-information-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+
+    background: #f8f1e5;
+    color: #a17c42;
+    border-radius: 9px;
+}
+
+.gs-driver-information-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.gs-driver-information-content span {
+    display: block;
+    margin-bottom: 4px;
+
+    color: var(--text-secondary, #64748b);
+    font-size: 10px;
+}
+
+.gs-driver-information-content strong {
+    display: block;
+
+    color: var(--text-primary, #14283c);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ======================================================
+   16. DRIVER CARD ACTIONS
+====================================================== */
+
+.gs-driver-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: auto;
+    padding-top: 16px;
+
+    border-top: 1px solid var(--border, #e2e8f0);
+}
+
+.gs-driver-card-view-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    flex: 1;
+    min-width: 0;
+    min-height: 40px;
+    padding: 9px 10px;
+
+    background: #c9a66b;
+    color: #14283c;
+    border: 1px solid #c9a66b;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 180ms ease;
+}
+
+.gs-driver-card-view-button:hover:not(:disabled) {
+    background: #b58e50;
+}
+
+.gs-driver-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    background: var(--surface, #ffffff);
+    color: var(--text-secondary, #64748b);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: all 180ms ease;
+}
+
+.gs-driver-action-button:hover:not(:disabled) {
+    background: var(--surface-hover, #f1f5f9);
+    color: var(--text-primary, #14283c);
+    border-color: #c9a66b;
+}
+
+.gs-driver-edit-button {
+    color: #a17c42;
+}
+
+.gs-driver-edit-button:hover:not(:disabled) {
+    background: #f7eddc;
+    color: #98723b;
+    border-color: #c9a66b;
+}
+
+.gs-driver-delete-button {
+    color: #dc2626;
+}
+
+.gs-driver-delete-button:hover:not(:disabled) {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+
+/* ======================================================
+   17. DRIVER TABLE
+====================================================== */
+
+.gs-driver-table-wrapper {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+
+    border: 1px solid var(--driver-border);
+    border-radius: 11px;
+}
+
+.gs-driver-table {
+    width: 100%;
+    min-width: 1050px;
+
+    border-collapse: collapse;
+
+    color: var(--driver-text);
+    font-size: 13px;
+    text-align: left;
+}
+
+.gs-driver-table thead {
+    background: var(--background, #f8f5ef);
+}
+
+.gs-driver-table th {
+    padding: 15px 16px;
+
+    color: var(--driver-muted);
+    border-bottom: 1px solid var(--driver-border);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.gs-driver-table td {
+    padding: 16px;
+
+    border-bottom: 1px solid var(--driver-border);
+
+    vertical-align: middle;
+}
+
+.gs-driver-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.gs-driver-table tbody tr:hover {
+    background: var(--surface-hover, #f8fafc);
+}
+
+.gs-driver-table-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 160px;
+}
+
+.gs-driver-table-profile-info {
+    min-width: 0;
+}
+
+.gs-driver-table-profile-info strong {
+    display: block;
+    max-width: 180px;
+    margin-bottom: 4px;
+
+    color: var(--driver-text);
+    font-size: 13px;
+    font-weight: 600;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gs-driver-table-profile-info span {
+    color: var(--driver-muted);
+    font-size: 11px;
+}
+
+.gs-driver-table-vehicle {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 145px;
+}
+
+.gs-driver-table-vehicle strong {
+    color: var(--driver-text);
+    font-size: 12px;
+}
+
+.gs-driver-table-location {
+    display: block;
+    max-width: 180px;
+
+    color: var(--driver-muted);
+    font-size: 12px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gs-driver-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.gs-driver-table-actions .gs-driver-action-button {
+    width: 33px;
+    height: 33px;
+}
+
+
+/* ======================================================
+   18. PAGINATION
+====================================================== */
+
+.gs-driver-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    margin-top: 24px;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--driver-border);
+
+    color: var(--driver-muted);
+    font-size: 12px;
+}
+
+.gs-driver-pagination-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.gs-driver-pagination-controls select {
+    min-height: 35px;
+    padding: 7px 10px;
+
+    background: var(--surface, #ffffff);
+    color: var(--driver-text);
+    border: 1px solid var(--driver-border);
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.gs-driver-pagination-controls .gs-driver-action-button {
+    width: 34px;
+    height: 34px;
+}
+
+
+/* ======================================================
+   19. LOADING AND EMPTY STATES
+====================================================== */
+
+.gs-driver-loading,
+.gs-driver-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    min-height: 260px;
+    padding: 30px 15px;
+
+    color: var(--driver-muted);
+    text-align: center;
+}
+
+.gs-driver-loading {
+    font-size: 13px;
+}
+
+.gs-driver-loading svg {
+    color: #c9a66b;
+}
+
+.gs-driver-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    height: 76px;
+
+    background: #f7eddc;
+    color: #a17c42;
+    border-radius: 50%;
+}
+
+.gs-driver-empty h3 {
+    margin: 0;
+    color: var(--driver-text);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.gs-driver-empty p {
+    max-width: 380px;
+    margin: 0;
+
+    color: var(--driver-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* ======================================================
+   20. NOTIFICATIONS
+====================================================== */
+
+.gs-driver-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 14px 16px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.gs-driver-alert > svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.gs-driver-alert > span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.gs-driver-alert button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 2px;
+
+    background: transparent;
+    color: inherit;
+    border: none;
+    cursor: pointer;
+}
+
+.gs-driver-alert-success {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
+}
+
+.gs-driver-alert-error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+.gs-driver-alert-warning {
+    background: #fffbeb;
+    color: #92400e;
+    border-color: #fde68a;
+}
+
+.gs-driver-alert-info {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+}
+
+
+/* ======================================================
+   21. ADD / EDIT DRIVER FORM
+====================================================== */
+
+.gs-driver-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--text-primary, #14283c);
+}
+
+.gs-driver-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px;
+
+    background: var(--background, #f8f5ef);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 12px;
+}
+
+.gs-driver-form-heading > svg {
+    flex-shrink: 0;
+    color: #a17c42;
+}
+
+.gs-driver-form-heading h3 {
+    margin: 0 0 5px;
+    color: var(--text-primary, #14283c);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.gs-driver-form-heading p {
+    margin: 0;
+    color: var(--text-secondary, #64748b);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.gs-driver-fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.gs-driver-fieldset:disabled {
+    opacity: 0.7;
+}
+
+.gs-driver-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.gs-driver-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.gs-driver-form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.gs-driver-form-field label {
+    color: var(--text-primary, #14283c);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.gs-driver-form-field label span {
+    color: #dc2626;
+}
+
+.gs-driver-form-field input,
+.gs-driver-form-field select,
+.gs-driver-form-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+
+    padding: 11px 13px;
+
+    background: var(--surface, #ffffff);
+    color: var(--text-primary, #14283c);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 8px;
+
+    box-sizing: border-box;
+
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+
+    transition: border-color 180ms ease,
+                box-shadow 180ms ease;
+}
+
+.gs-driver-form-field textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.gs-driver-form-field input:focus,
+.gs-driver-form-field select:focus,
+.gs-driver-form-field textarea:focus {
+    outline: none;
+    border-color: #c9a66b;
+    box-shadow: 0 0 0 3px rgba(201, 166, 107, 0.13);
+}
+
+.gs-driver-form-field input::placeholder,
+.gs-driver-form-field textarea::placeholder {
+    color: var(--text-secondary, #94a3b8);
+}
+
+.gs-driver-form-field small {
+    color: var(--text-secondary, #64748b);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.gs-driver-form-section {
+    margin: 8px 0 16px;
+    padding-bottom: 10px;
+
+    color: var(--text-primary, #14283c);
+    border-bottom: 1px solid var(--border, #e2e8f0);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.gs-driver-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid var(--border, #e2e8f0);
+}
+
+
+/* ======================================================
+   22. DRIVER DETAILS MODAL
+====================================================== */
+
+.gs-driver-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
+    color: var(--text-primary, #14283c);
+}
+
+.gs-driver-detail-banner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    padding: 22px;
+
+    background: var(--background, #f8f5ef);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 13px;
+}
+
+.gs-driver-detail-banner-info {
+    flex: 1 1 150px;
+    min-width: 0;
+}
+
+.gs-driver-detail-banner-info h2 {
+    margin: 5px 0 6px;
+
+    color: var(--text-primary, #14283c);
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 24px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.gs-driver-detail-banner-info p {
+    margin: 0;
+    color: var(--text-secondary, #64748b);
+    font-size: 12px;
+}
+
+.gs-driver-detail-heading {
+    margin: 0;
+    color: var(--text-primary, #14283c);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.gs-driver-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.gs-driver-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    min-width: 0;
+    padding: 14px;
+
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 9px;
+}
+
+.gs-driver-detail-item > span {
+    color: var(--text-secondary, #64748b);
+    font-size: 11px;
+}
+
+.gs-driver-detail-item > strong {
+    color: var(--text-primary, #14283c);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.gs-driver-detail-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.gs-driver-details .gs-driver-vehicle {
+    padding: 24px;
+}
+
+.gs-driver-details .gs-driver-vehicle-info h3 {
+    font-size: 24px;
+}
+
+
+/* ======================================================
+   23. UTILITY CLASSES
+====================================================== */
+
+.gs-driver-muted {
+    color: var(--text-secondary, #64748b);
+}
+
+.gs-driver-success {
+    color: #16a34a;
+}
+
+.gs-driver-warning {
+    color: #d97706;
+}
+
+.gs-driver-danger {
+    color: #dc2626;
+}
+
+.gs-driver-spin {
+    animation: gs-driver-spin-animation 1s linear infinite;
+}
+
+@keyframes gs-driver-spin-animation {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ======================================================
+   24. KEYBOARD ACCESSIBILITY
+====================================================== */
+
+.gs-driver-btn:focus-visible,
+.gs-driver-action-button:focus-visible,
+.gs-driver-card-view-button:focus-visible,
+.gs-driver-view-switch button:focus-visible,
+.gs-driver-pagination-controls select:focus-visible {
+    outline: 2px solid #c9a66b;
+    outline-offset: 3px;
+}
+
+
+/* ======================================================
+   25. DARK MODE
+====================================================== */
+
+[data-theme="dark"] .gs-drivers-eyebrow {
+    color: #d8ba87;
+}
+
+[data-theme="dark"] .gs-driver-stat-icon.blue {
+    background: rgba(37, 99, 235, 0.18);
+    color: #93c5fd;
+}
+
+[data-theme="dark"] .gs-driver-stat-icon.green {
+    background: rgba(22, 163, 74, 0.18);
+    color: #86efac;
+}
+
+[data-theme="dark"] .gs-driver-stat-icon.orange {
+    background: rgba(217, 119, 6, 0.18);
+    color: #fcd34d;
+}
+
+[data-theme="dark"] .gs-driver-stat-icon.gray {
+    background: rgba(100, 116, 139, 0.2);
+    color: #cbd5e1;
+}
+
+[data-theme="dark"] .gs-driver-stat-icon.gold {
+    background: rgba(201, 166, 107, 0.15);
+    color: #d8ba87;
+}
+
+[data-theme="dark"] .gs-driver-avatar {
+    background: rgba(201, 166, 107, 0.15);
+    color: #d8ba87;
+    border-color: rgba(201, 166, 107, 0.25);
+}
+
+[data-theme="dark"] .gs-driver-status-available {
+    background: rgba(22, 163, 74, 0.15);
+    color: #86efac;
+    border-color: rgba(22, 163, 74, 0.3);
+}
+
+[data-theme="dark"] .gs-driver-status-busy {
+    background: rgba(217, 119, 6, 0.15);
+    color: #fcd34d;
+    border-color: rgba(217, 119, 6, 0.3);
+}
+
+[data-theme="dark"] .gs-driver-status-off-duty {
+    background: rgba(100, 116, 139, 0.15);
+    color: #cbd5e1;
+    border-color: rgba(100, 116, 139, 0.3);
+}
+
+[data-theme="dark"] .gs-driver-status-unknown {
+    background: rgba(148, 163, 184, 0.1);
+    color: #94a3b8;
+    border-color: rgba(148, 163, 184, 0.2);
+}
+
+[data-theme="dark"] .gs-driver-information-icon,
+[data-theme="dark"] .gs-driver-empty-icon {
+    background: rgba(201, 166, 107, 0.12);
+    color: #d8ba87;
+}
+
+[data-theme="dark"] .gs-driver-vehicle {
+    background: linear-gradient(
+        135deg,
+        #0b1120,
+        #1e293b
+    );
+    border-color: rgba(201, 166, 107, 0.25);
+}
+
+[data-theme="dark"] .gs-driver-edit-button {
+    color: #d8ba87;
+}
+
+[data-theme="dark"] .gs-driver-edit-button:hover:not(:disabled) {
+    background: rgba(201, 166, 107, 0.15);
+    color: #e5c995;
+}
+
+[data-theme="dark"] .gs-driver-delete-button {
+    color: #f87171;
+}
+
+[data-theme="dark"] .gs-driver-delete-button:hover:not(:disabled) {
+    background: rgba(220, 38, 38, 0.15);
+    color: #fca5a5;
+    border-color: rgba(220, 38, 38, 0.3);
+}
+
+[data-theme="dark"] .gs-driver-alert-success {
+    background: rgba(5, 150, 105, 0.12);
+    color: #6ee7b7;
+    border-color: rgba(5, 150, 105, 0.3);
+}
+
+[data-theme="dark"] .gs-driver-alert-error {
+    background: rgba(220, 38, 38, 0.12);
+    color: #fca5a5;
+    border-color: rgba(220, 38, 38, 0.3);
+}
+
+[data-theme="dark"] .gs-driver-alert-warning {
+    background: rgba(217, 119, 6, 0.12);
+    color: #fcd34d;
+    border-color: rgba(217, 119, 6, 0.3);
+}
+
+[data-theme="dark"] .gs-driver-alert-info {
+    background: rgba(37, 99, 235, 0.12);
+    color: #93c5fd;
+    border-color: rgba(37, 99, 235, 0.3);
+}
+
+[data-theme="dark"] .gs-driver-chart .recharts-cartesian-grid line {
+    stroke: #334155;
+}
+
+[data-theme="dark"] .gs-driver-chart .recharts-cartesian-axis-tick-value {
+    fill: #94a3b8;
+}
+
+[data-theme="dark"] .gs-driver-chart .recharts-legend-item-text {
+    color: #cbd5e1 !important;
+}
+
+[data-theme="dark"] .gs-driver-filter-select,
+[data-theme="dark"] .gs-driver-form-field select,
+[data-theme="dark"] .gs-driver-pagination-controls select {
+    color-scheme: dark;
+}
+
+
+/* ======================================================
+   26. CONTAINER RESPONSIVENESS
+====================================================== */
+
+/* Sidebar-aware desktop and laptop layouts */
+
+@container (max-width: 1100px) {
+
+    .gs-driver-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gs-driver-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@container (max-width: 750px) {
+
+    .gs-driver-analytics-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gs-driver-directory {
+        padding: 18px;
+    }
+
+    .gs-driver-chart-panel {
+        padding: 18px;
+    }
+
+    .gs-driver-filters {
+        align-items: stretch;
+    }
+
+    .gs-driver-search {
+        flex-basis: 100%;
+    }
+
+    .gs-driver-filter-select {
+        flex: 1 1 140px;
+    }
+
+}
+
+@container (max-width: 580px) {
+
+    .gs-driver-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gs-driver-stat-card {
+        padding: 16px;
+    }
+
+    .gs-driver-stat-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .gs-driver-stat-content h2 {
+        font-size: 25px;
+    }
+
+    .gs-drivers-header-actions {
+        width: 100%;
+    }
+
+    .gs-drivers-header-actions .gs-driver-btn {
+        flex: 1;
+    }
+
+    .gs-driver-directory-header {
+        align-items: flex-start;
+    }
+
+    .gs-driver-directory-actions {
+        width: 100%;
+    }
+
+    .gs-driver-view-switch {
+        width: 100%;
+    }
+
+    .gs-driver-view-switch button {
+        flex: 1;
+    }
+
+    .gs-driver-pagination {
+        justify-content: center;
+    }
+
+    .gs-driver-pagination-controls {
+        justify-content: center;
+    }
+
+}
+
+@container (max-width: 320px) {
+
+    .gs-driver-stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gs-driver-card {
+        padding: 14px;
+    }
+
+    .gs-driver-vehicle {
+        padding: 14px;
+    }
+
+    .gs-driver-vehicle-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .gs-driver-vehicle-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .gs-driver-card-view-button {
+        font-size: 11px;
+    }
+
+    .gs-driver-card-actions {
+        gap: 5px;
+    }
+
+    .gs-driver-card-actions .gs-driver-action-button {
+        width: 32px;
+        height: 36px;
+    }
+
+}
+
+
+/* ======================================================
+   27. MOBILE VIEWPORT RESPONSIVENESS
+====================================================== */
+
+@media (max-width: 768px) {
+
+    .gs-drivers-page {
+        padding: 18px;
+        gap: 18px;
+    }
+
+    .gs-driver-chart {
+        height: 250px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .gs-drivers-page {
+        padding: 12px;
+        gap: 16px;
+    }
+
+    .gs-driver-form-grid,
+    .gs-driver-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gs-driver-form-actions {
+        justify-content: stretch;
+    }
+
+    .gs-driver-form-actions .gs-driver-btn {
+        flex: 1;
+    }
+
+    .gs-driver-detail-banner {
+        padding: 16px;
+    }
+
+    .gs-driver-avatar-large {
+        width: 56px;
+        height: 56px;
+        font-size: 21px;
+    }
+
+    .gs-driver-detail-banner-info h2 {
+        font-size: 20px;
+    }
+
+}
+
+
+/* ======================================================
+   28. REDUCED MOTION
+====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gs-driver-card,
+    .gs-driver-stat-card,
+    .gs-driver-btn,
+    .gs-driver-action-button,
+    .gs-driver-card-view-button,
+    .gs-driver-progress-fill,
+    .gs-driver-view-switch button {
+        transition: none;
+    }
+
+    .gs-driver-card:hover,
+    .gs-driver-stat-card:hover,
+    .gs-driver-btn-primary:hover {
+        transform: none;
+    }
+
+    .gs-driver-spin {
+        animation: none;
+    }
+
+}

@@ -1,0 +1,312 @@
+
+/* =========================================
+   GRANDSTAY - PREMIUM SIDEBAR
+   ========================================= */
+
+.gs-sidebar,
+.gs-sidebar * {
+  box-sizing: border-box;
+}
+
+.gs-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+
+  background: linear-gradient(
+    180deg,
+    #14283c 0%,
+    #102235 100%
+  );
+
+  color: #cbd5e1;
+  font-family: var(--font-body, sans-serif);
+}
+
+/* Branding */
+
+.gs-sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  min-height: 92px;
+  padding: 22px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gs-sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: #d4b47c;
+  text-decoration: none;
+}
+
+.gs-sidebar-logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(212, 180, 124, 0.25);
+  border-radius: 12px;
+  background: rgba(212, 180, 124, 0.08);
+  color: #d4b47c;
+}
+
+.gs-sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.gs-sidebar-brand-text strong {
+  color: #d4b47c;
+  font-family: var(--font-heading, serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+}
+
+.gs-sidebar-brand-text span {
+  color: #91a4b9;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 1.7px;
+  white-space: nowrap;
+}
+
+/* Navigation */
+
+.gs-sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  gap: 24px;
+  padding: 22px 12px;
+}
+
+.gs-sidebar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.gs-sidebar-group-title {
+  margin: 0 0 8px;
+  padding: 0 12px;
+  color: #8da2b8;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+}
+
+.gs-sidebar-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 43px;
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.gs-sidebar-link svg {
+  flex-shrink: 0;
+}
+
+.gs-sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.gs-sidebar-link-active {
+  border-color: rgba(212, 180, 124, 0.12);
+  background: rgba(212, 180, 124, 0.13);
+  color: #e0bf85;
+}
+
+.gs-sidebar-link-active::before {
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  left: 0;
+  width: 3px;
+  border-radius: 4px;
+  background: #d4b47c;
+  content: "";
+}
+
+/* User section */
+
+.gs-sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 12px;
+  padding: 18px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gs-sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.gs-sidebar-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(212, 180, 124, 0.2);
+  border-radius: 50%;
+  background: #35485c;
+  color: #e0bf85;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.gs-sidebar-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.gs-sidebar-user-info strong {
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gs-sidebar-user-info span {
+  color: #91a4b9;
+  font-size: 11px;
+}
+
+/* Sidebar buttons */
+
+.gs-sidebar-logout,
+.gs-sidebar-collapse-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 39px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.gs-sidebar-logout:hover {
+  border-color: rgba(248, 113, 113, 0.3);
+  background: rgba(248, 113, 113, 0.1);
+  color: #fca5a5;
+}
+
+.gs-sidebar-collapse-button {
+  border-color: transparent;
+  background: transparent;
+  color: #91a4b9;
+  font-size: 11px;
+}
+
+.gs-sidebar-collapse-button:hover {
+  color: #e0bf85;
+}
+
+.gs-sidebar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+/* Collapsed sidebar */
+
+.gs-sidebar-collapsed .gs-sidebar-brand {
+  justify-content: center;
+  padding: 20px 8px;
+}
+
+.gs-sidebar-collapsed .gs-sidebar-navigation {
+  gap: 18px;
+  padding: 20px 10px;
+}
+
+.gs-sidebar-collapsed .gs-sidebar-link {
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.gs-sidebar-collapsed .gs-sidebar-bottom {
+  align-items: center;
+  padding: 15px 10px;
+}
+
+.gs-sidebar-collapsed .gs-sidebar-user {
+  justify-content: center;
+}
+
+/* Scrollbar */
+
+.gs-sidebar-navigation::-webkit-scrollbar {
+  width: 4px;
+}
+
+.gs-sidebar-navigation::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #35485c;
+}
+
+.gs-sidebar-navigation::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gs-sidebar a:focus-visible,
+.gs-sidebar button:focus-visible {
+  outline: 2px solid #d4b47c;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-sidebar-link {
+    transition: none;
+  }
+}

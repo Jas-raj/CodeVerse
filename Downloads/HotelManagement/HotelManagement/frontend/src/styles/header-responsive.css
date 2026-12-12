@@ -1,0 +1,908 @@
+
+/* ======================================================
+   GRANDSTAY HOTEL MANAGEMENT SYSTEM
+   RESPONSIVE HEADER
+   ====================================================== */
+
+
+/* ======================================================
+   1. HEADER VARIABLES
+   ====================================================== */
+
+.gs-app-layout {
+
+    --gs-header-desktop-height: 76px;
+    --gs-header-tablet-height: 68px;
+    --gs-header-mobile-height: 64px;
+
+    --gs-header-gold: #c9a66b;
+    --gs-header-navy: #0f172a;
+    --gs-header-muted: #64748b;
+
+}
+
+
+/* ======================================================
+   2. HEADER FOUNDATION
+   ====================================================== */
+
+.gs-app-workspace :is(
+    .gs-header,
+    .gs-app-header,
+    .gs-topbar,
+    .dashboard-header
+) {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    min-height: var(--gs-header-desktop-height);
+
+    padding: 12px 28px;
+    gap: 20px;
+
+    background: var(--surface, #ffffff);
+
+    border-bottom: 1px solid
+        var(--border, #e2e8f0);
+
+    flex-shrink: 0;
+
+}
+
+
+/* ======================================================
+   3. LEFT HEADER SECTION
+   ====================================================== */
+
+:is(
+    .gs-header-left,
+    .gs-topbar-left,
+    .header-left
+) {
+
+    display: flex;
+    align-items: center;
+
+    flex: 1 1 auto;
+
+    min-width: 0;
+
+    gap: 16px;
+
+}
+
+
+/* ======================================================
+   4. RIGHT HEADER SECTION
+   ====================================================== */
+
+:is(
+    .gs-header-right,
+    .gs-topbar-right,
+    .header-right
+) {
+
+    display: flex;
+    align-items: center;
+
+    flex: 0 0 auto;
+
+    min-width: 0;
+
+    gap: 18px;
+
+}
+
+
+/* ======================================================
+   5. SIDEBAR TOGGLE BUTTON
+   ====================================================== */
+
+:is(
+    .gs-header-toggle,
+    .gs-sidebar-toggle,
+    .gs-menu-toggle,
+    .gs-mobile-menu-button,
+    .gs-header-menu-button,
+    .gs-header-menu-toggle
+) {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    border: 1px solid
+        var(--border, #e2e8f0);
+
+    border-radius: 10px;
+
+    background: var(--surface, #ffffff);
+
+    color: var(--text-primary, #0f172a);
+
+    cursor: pointer;
+
+    transition:
+
+        background-color 180ms ease,
+
+        border-color 180ms ease,
+
+        color 180ms ease;
+
+}
+
+:is(
+    .gs-header-toggle,
+    .gs-sidebar-toggle,
+    .gs-menu-toggle,
+    .gs-mobile-menu-button,
+    .gs-header-menu-button,
+    .gs-header-menu-toggle
+) svg {
+
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+}
+
+@media (hover: hover) {
+
+    :is(
+        .gs-header-toggle,
+        .gs-sidebar-toggle,
+        .gs-menu-toggle,
+        .gs-mobile-menu-button,
+        .gs-header-menu-button,
+        .gs-header-menu-toggle
+    ):hover {
+
+        background: #faf5eb;
+
+        border-color: #c9a66b;
+
+        color: #98723b;
+
+    }
+
+}
+
+
+/* ======================================================
+   6. BREADCRUMB NAVIGATION
+   ====================================================== */
+
+:is(
+    .gs-header-breadcrumb,
+    .gs-header-breadcrumbs,
+    .gs-breadcrumb,
+    .gs-breadcrumbs,
+    .header-breadcrumb
+) {
+
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    gap: 8px;
+
+    white-space: nowrap;
+
+    font-size: 13px;
+
+    color: var(--text-secondary, #64748b);
+
+}
+
+:is(
+    .gs-header-breadcrumb,
+    .gs-header-breadcrumbs,
+    .gs-breadcrumb,
+    .gs-breadcrumbs
+) svg {
+
+    flex-shrink: 0;
+
+    width: 15px;
+    height: 15px;
+
+}
+
+:is(
+    .gs-breadcrumb-current,
+    .gs-header-current-page,
+    .gs-header-page-name
+) {
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    color: var(--text-primary, #0f172a);
+
+    font-weight: 600;
+
+}
+
+
+/* ======================================================
+   7. HEADER DATE DISPLAY
+   ====================================================== */
+
+:is(
+    .gs-header-date,
+    .gs-topbar-date,
+    .header-date
+) {
+
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: 8px;
+
+    white-space: nowrap;
+
+    font-size: 13px;
+
+    color: var(--text-secondary, #64748b);
+
+}
+
+:is(
+    .gs-header-date,
+    .gs-topbar-date,
+    .header-date
+) svg {
+
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    color: #b58e50;
+
+}
+
+
+/* ======================================================
+   8. HEADER DIVIDER
+   ====================================================== */
+
+:is(
+    .gs-header-divider,
+    .gs-topbar-divider
+) {
+
+    width: 1px;
+
+    height: 32px;
+
+    flex-shrink: 0;
+
+    background: var(--border, #e2e8f0);
+
+}
+
+
+/* ======================================================
+   9. PROFILE CONTAINER
+   ====================================================== */
+
+:is(
+    .gs-header-profile,
+    .gs-header-user,
+    .gs-user-profile,
+    .gs-topbar-profile
+) {
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+
+    min-width: 0;
+
+    flex-shrink: 0;
+
+    gap: 10px;
+
+}
+
+
+/* ======================================================
+   10. PROFILE BUTTON
+   ====================================================== */
+
+:is(
+    .gs-profile-button,
+    .gs-header-profile-button,
+    .gs-header-user-button
+) {
+
+    display: inline-flex;
+    align-items: center;
+
+    min-width: 0;
+
+    gap: 10px;
+
+    padding: 5px 8px;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+
+    border-radius: 12px;
+
+    color: var(--text-primary, #0f172a);
+
+    cursor: pointer;
+
+    transition:
+
+        background-color 180ms ease,
+
+        border-color 180ms ease;
+
+}
+
+@media (hover: hover) {
+
+    :is(
+        .gs-profile-button,
+        .gs-header-profile-button,
+        .gs-header-user-button
+    ):hover {
+
+        background: #f8fafc;
+
+        border-color: #e2e8f0;
+
+    }
+
+}
+
+
+/* ======================================================
+   11. PROFILE AVATAR
+   ====================================================== */
+
+:is(
+    .gs-header-avatar,
+    .gs-profile-avatar,
+    .gs-user-avatar
+) {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #f4ead8;
+
+    color: #98723b;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    overflow: hidden;
+
+}
+
+:is(
+    .gs-header-avatar,
+    .gs-profile-avatar,
+    .gs-user-avatar
+) img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+
+/* ======================================================
+   12. USER INFORMATION
+   ====================================================== */
+
+:is(
+    .gs-header-user-info,
+    .gs-profile-info,
+    .gs-header-profile-info
+) {
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    max-width: 160px;
+
+    gap: 3px;
+
+    text-align: left;
+
+}
+
+:is(
+    .gs-header-username,
+    .gs-profile-name,
+    .gs-user-name
+) {
+
+    display: block;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    color: var(--text-primary, #0f172a);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+:is(
+    .gs-header-role,
+    .gs-profile-role,
+    .gs-user-role
+) {
+
+    display: block;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    color: var(--text-secondary, #64748b);
+
+    font-size: 11px;
+
+}
+
+
+/* ======================================================
+   13. PROFILE DROPDOWN
+   ====================================================== */
+
+:is(
+    .gs-profile-dropdown,
+    .gs-header-dropdown,
+    .gs-user-dropdown
+) {
+
+    max-width: calc(100vw - 24px);
+
+    max-height: min(420px, 70dvh);
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    background: var(--surface, #ffffff);
+
+    border: 1px solid
+        var(--border, #e2e8f0);
+
+    border-radius: 14px;
+
+    box-shadow:
+
+        0 12px 35px rgba(15, 23, 42, 0.12);
+
+}
+
+
+/* ======================================================
+   14. KEYBOARD ACCESSIBILITY
+   ====================================================== */
+
+.gs-app-workspace :is(
+    .gs-header,
+    .gs-app-header,
+    .gs-topbar
+) :is(button, a):focus-visible {
+
+    outline: 2px solid #c9a66b;
+
+    outline-offset: 3px;
+
+}
+
+
+/* ======================================================
+   15. SMALL DESKTOP AND LAPTOP
+   ====================================================== */
+
+@media (max-width: 1280px) {
+
+    .gs-app-workspace :is(
+        .gs-header,
+        .gs-app-header,
+        .gs-topbar
+    ) {
+
+        padding-inline: 22px;
+
+        gap: 16px;
+
+    }
+
+    :is(
+        .gs-header-right,
+        .gs-topbar-right,
+        .header-right
+    ) {
+
+        gap: 14px;
+
+    }
+
+}
+
+
+/* ======================================================
+   16. TABLET LANDSCAPE
+   ====================================================== */
+
+@media (max-width: 1024px) {
+
+    .gs-app-workspace :is(
+        .gs-header,
+        .gs-app-header,
+        .gs-topbar
+    ) {
+
+        min-height: var(--gs-header-tablet-height);
+
+        padding: 10px 18px;
+
+        gap: 12px;
+
+    }
+
+    :is(
+        .gs-header-left,
+        .gs-topbar-left,
+        .header-left
+    ) {
+
+        gap: 12px;
+
+    }
+
+    :is(
+        .gs-header-right,
+        .gs-topbar-right,
+        .header-right
+    ) {
+
+        gap: 12px;
+
+    }
+
+    :is(
+        .gs-breadcrumb-workspace,
+        .gs-breadcrumb-parent,
+        .gs-breadcrumb-separator,
+        .gs-header-workspace-label
+    ) {
+
+        display: none;
+
+    }
+
+}
+
+
+/* ======================================================
+   17. TABLET PORTRAIT
+   ====================================================== */
+
+@media (max-width: 900px) {
+
+    .gs-app-workspace :is(
+        .gs-header,
+        .gs-app-header,
+        .gs-topbar
+    ) {
+
+        padding-inline: 16px;
+
+    }
+
+    :is(
+        .gs-header-date,
+        .gs-topbar-date,
+        .header-date
+    ) {
+
+        font-size: 12px;
+
+    }
+
+    :is(
+        .gs-header-user-info,
+        .gs-profile-info,
+        .gs-header-profile-info
+    ) {
+
+        max-width: 120px;
+
+    }
+
+}
+
+
+/* ======================================================
+   18. MOBILE HEADER
+   ====================================================== */
+
+@media (max-width: 767px) {
+
+    .gs-app-workspace :is(
+        .gs-header,
+        .gs-app-header,
+        .gs-topbar
+    ) {
+
+        min-height: var(--gs-header-mobile-height);
+
+        padding: 10px 14px;
+
+        gap: 10px;
+
+    }
+
+    :is(
+        .gs-header-left,
+        .gs-topbar-left,
+        .header-left
+    ) {
+
+        gap: 10px;
+
+    }
+
+    :is(
+        .gs-header-right,
+        .gs-topbar-right,
+        .header-right
+    ) {
+
+        gap: 8px;
+
+    }
+
+    /* Hide non-essential information */
+
+    :is(
+        .gs-header-date,
+        .gs-topbar-date,
+        .header-date,
+        .gs-header-divider,
+        .gs-topbar-divider
+    ) {
+
+        display: none;
+
+    }
+
+    /* Keep current page name readable */
+
+    :is(
+        .gs-header-breadcrumb,
+        .gs-header-breadcrumbs,
+        .gs-breadcrumb,
+        .gs-breadcrumbs
+    ) {
+
+        font-size: 12px;
+
+        min-width: 0;
+
+    }
+
+    /* Compact avatar */
+
+    :is(
+        .gs-header-avatar,
+        .gs-profile-avatar,
+        .gs-user-avatar
+    ) {
+
+        width: 38px;
+        height: 38px;
+
+        font-size: 14px;
+
+    }
+
+    /* Hide profile text, not the profile button */
+
+    :is(
+        .gs-header-user-info,
+        .gs-profile-info,
+        .gs-header-profile-info
+    ) {
+
+        display: none;
+
+    }
+
+    :is(
+        .gs-profile-button,
+        .gs-header-profile-button,
+        .gs-header-user-button
+    ) {
+
+        min-width: 44px;
+        min-height: 44px;
+
+        justify-content: center;
+
+        padding: 3px;
+
+        gap: 4px;
+
+    }
+
+    :is(
+        .gs-profile-dropdown,
+        .gs-header-dropdown,
+        .gs-user-dropdown
+    ) {
+
+        max-width: calc(100vw - 24px);
+
+    }
+
+}
+
+
+/* ======================================================
+   19. SMALL MOBILE DEVICES
+   ====================================================== */
+
+@media (max-width: 400px) {
+
+    .gs-app-workspace :is(
+        .gs-header,
+        .gs-app-header,
+        .gs-topbar
+    ) {
+
+        padding-inline: 10px;
+
+        gap: 8px;
+
+    }
+
+    :is(
+        .gs-header-left,
+        .gs-topbar-left,
+        .header-left
+    ) {
+
+        gap: 8px;
+
+    }
+
+    :is(
+        .gs-header-right,
+        .gs-topbar-right,
+        .header-right
+    ) {
+
+        gap: 6px;
+
+    }
+
+    :is(
+        .gs-header-current-page,
+        .gs-breadcrumb-current,
+        .gs-header-page-name
+    ) {
+
+        font-size: 12px;
+
+    }
+
+    :is(
+        .gs-profile-chevron,
+        .gs-header-profile-chevron
+    ) {
+
+        display: none;
+
+    }
+
+}
+
+
+/* ======================================================
+   20. TOUCH DEVICE SUPPORT
+   ====================================================== */
+
+@media (pointer: coarse) {
+
+    :is(
+        .gs-header-toggle,
+        .gs-menu-toggle,
+        .gs-mobile-menu-button,
+        .gs-header-menu-button,
+        .gs-header-menu-toggle,
+        .gs-profile-button,
+        .gs-header-profile-button
+    ) {
+
+        min-width: 44px;
+
+        min-height: 44px;
+
+    }
+
+}
+
+
+/* ======================================================
+   21. REDUCED MOTION
+   ====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gs-app-workspace :is(
+        .gs-header,
+        .gs-app-header,
+        .gs-topbar
+    ) * {
+
+        transition: none;
+
+        animation: none;
+
+    }
+
+}
+
+
+/* ======================================================
+   END OF RESPONSIVE HEADER
+   ====================================================== */

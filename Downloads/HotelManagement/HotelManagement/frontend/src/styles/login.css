@@ -1,0 +1,520 @@
+
+/* =========================================
+   GRANDSTAY - PREMIUM LOGIN PAGE
+   ========================================= */
+
+.gs-login,
+.gs-login * {
+  box-sizing: border-box;
+}
+
+.gs-login {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  background: #0f172a;
+  font-family: "Inter", Arial, sans-serif;
+  color: #f8fafc;
+}
+
+/* Login panel */
+
+.gs-login-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  background:
+    radial-gradient(
+      ellipse at top left,
+      #24334b 0%,
+      transparent 55%
+    ),
+    #0f172a;
+}
+
+.gs-login-content {
+  width: 100%;
+  max-width: 410px;
+  animation: gsLoginAppear 600ms ease both;
+}
+
+/* Branding */
+
+.gs-login-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 64px;
+}
+
+.gs-login-brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(201, 166, 107, 0.5);
+  border-radius: 16px;
+  background: rgba(201, 166, 107, 0.08);
+  color: #c9a66b;
+}
+
+.gs-login-brand h1 {
+  margin: 0 0 5px;
+  color: #e0bf85;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.gs-login-brand span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2.3px;
+  color: #94a3b8;
+}
+
+/* Welcome heading */
+
+.gs-login-heading {
+  margin-bottom: 35px;
+}
+
+.gs-login-eyebrow {
+  display: block;
+  margin-bottom: 14px;
+  color: #c9a66b;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+}
+
+.gs-login-heading h2 {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.gs-login-heading p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Login form */
+
+.gs-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.gs-login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gs-login-field label {
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.gs-login-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 1px solid #354359;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.gs-login-input-wrapper:focus-within {
+  border-color: #c9a66b;
+  box-shadow: 0 0 0 3px rgba(201, 166, 107, 0.12);
+}
+
+.gs-login-input-icon {
+  flex-shrink: 0;
+  color: #94a3b8;
+}
+
+.gs-login-input-wrapper input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.gs-login-input-wrapper input:focus {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.gs-login-input-wrapper input::placeholder {
+  color: #8493a8;
+}
+
+.gs-login-password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.gs-login-password-toggle:hover {
+  color: #e0bf85;
+}
+
+/* Sign-in button */
+
+.gs-login-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 8px;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    #e0bf85,
+    #c9a66b
+  );
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(201, 166, 107, 0.15);
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.gs-login-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(201, 166, 107, 0.25);
+}
+
+.gs-login-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.gs-login-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.gs-login button:focus-visible {
+  outline: 2px solid #e0bf85;
+  outline-offset: 4px;
+}
+
+/* Error message */
+
+.gs-login-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 22px;
+  padding: 14px;
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.gs-login-error svg {
+  flex-shrink: 0;
+}
+
+/* Security and footer */
+
+.gs-login-security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 26px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.gs-login-security svg {
+  color: #c9a66b;
+}
+
+.gs-login-footer {
+  margin-top: 55px;
+  color: #94a3b8;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* Hotel photograph */
+
+.gs-login-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100%;
+  overflow: hidden;
+  padding: 60px;
+  background-color: #24334b;
+  background-image: url("/images/hotel-lobby.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.gs-login-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 15, 29, 0.3) 0%,
+    rgba(7, 15, 29, 0.08) 30%,
+    rgba(7, 15, 29, 0.55) 65%,
+    rgba(7, 15, 29, 0.95) 100%
+  );
+  pointer-events: none;
+}
+
+.gs-login-visual-top {
+  position: absolute;
+  top: 45px;
+  right: 45px;
+  z-index: 1;
+}
+
+.gs-login-visual-top span {
+  display: inline-block;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 30px;
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.gs-login-visual-content {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+  animation: gsLoginAppear 900ms ease both;
+}
+
+.gs-login-stars {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+  color: #e0bf85;
+}
+
+.gs-login-visual-content h2 {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(42px, 5vw, 76px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.gs-login-gold-line {
+  width: 65px;
+  height: 3px;
+  margin: 28px 0;
+  border-radius: 3px;
+  background: #c9a66b;
+}
+
+.gs-login-visual-content p {
+  margin: 0;
+  color: #e2e8f0;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.gs-login-visual-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.gs-login-visual-features span {
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(10px);
+  color: #f1f5f9;
+  font-size: 11px;
+}
+
+/* Animations */
+
+.gs-login-spinner {
+  animation: gsLoginSpin 800ms linear infinite;
+}
+
+@keyframes gsLoginSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gsLoginAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet responsiveness */
+
+@media (max-width: 1100px) {
+  .gs-login {
+    grid-template-columns: 48% 52%;
+  }
+
+  .gs-login-panel {
+    padding: 32px;
+  }
+
+  .gs-login-visual {
+    padding: 35px;
+  }
+
+  .gs-login-brand {
+    margin-bottom: 45px;
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+  .gs-login {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gs-login-visual {
+    order: -1;
+    min-height: 260px;
+    padding: 25px;
+  }
+
+  .gs-login-visual-top {
+    top: 18px;
+    right: 18px;
+  }
+
+  .gs-login-visual-top span {
+    font-size: 8px;
+    padding: 8px 12px;
+  }
+
+  .gs-login-visual-content h2 {
+    font-size: 34px;
+  }
+
+  .gs-login-visual-content p {
+    font-size: 12px;
+  }
+
+  .gs-login-stars {
+    margin-bottom: 12px;
+  }
+
+  .gs-login-stars svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .gs-login-gold-line {
+    margin: 14px 0;
+  }
+
+  .gs-login-visual-features {
+    display: none;
+  }
+
+  .gs-login-panel {
+    flex: 1;
+    padding: 35px 24px;
+  }
+
+  .gs-login-brand {
+    margin-bottom: 35px;
+  }
+
+  .gs-login-brand h1 {
+    font-size: 28px;
+  }
+
+  .gs-login-heading h2 {
+    font-size: 34px;
+  }
+
+  .gs-login-footer {
+    margin-top: 35px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-login-content,
+  .gs-login-visual-content,
+  .gs-login-spinner {
+    animation: none;
+  }
+
+  .gs-login-submit,
+  .gs-login-input-wrapper {
+    transition: none;
+  }
+}

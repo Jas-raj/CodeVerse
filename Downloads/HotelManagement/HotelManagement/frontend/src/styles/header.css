@@ -1,0 +1,361 @@
+
+/* =========================================
+   GRANDSTAY - TOP NAVIGATION
+   ========================================= */
+
+.gs-header,
+.gs-header * {
+  box-sizing: border-box;
+}
+
+.gs-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 74px;
+  padding: 12px 28px;
+
+  border-bottom: 1px solid var(--border, #e2e8f0);
+  background: var(--surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+
+  font-family: var(--font-body, sans-serif);
+}
+
+/* Left navigation */
+
+.gs-header-left,
+.gs-header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.gs-header-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 39px;
+  height: 39px;
+  padding: 0;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 9px;
+  background: var(--surface, #ffffff);
+  color: var(--text-secondary, #64748b);
+  cursor: pointer;
+}
+
+.gs-header-toggle:hover {
+  border-color: var(--gold, #c9a66b);
+  color: var(--text-primary, #0f172a);
+}
+
+.gs-header-mobile-toggle {
+  display: none;
+}
+
+.gs-header-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.gs-header-breadcrumb span,
+.gs-header-breadcrumb svg {
+  color: var(--text-secondary, #64748b);
+}
+
+.gs-header-breadcrumb strong {
+  overflow: hidden;
+  color: var(--text-primary, #0f172a);
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+/* Date */
+
+.gs-header-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary, #64748b);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.gs-header-divider {
+  width: 1px;
+  height: 34px;
+  background: var(--border, #e2e8f0);
+}
+
+/* User profile */
+
+.gs-header-profile {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.gs-header-profile-button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #64748b);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gs-header-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 39px;
+  height: 39px;
+  border: 1px solid rgba(201, 166, 107, 0.3);
+  border-radius: 50%;
+  background: rgba(201, 166, 107, 0.18);
+  color: #92713c;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.gs-header-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 160px;
+}
+
+.gs-header-user-info strong {
+  overflow: hidden;
+  color: var(--text-primary, #0f172a);
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gs-header-user-info span {
+  color: var(--text-secondary, #64748b);
+  font-size: 11px;
+}
+
+.gs-header-profile-button > svg {
+  transition: transform 180ms ease;
+}
+
+.gs-header-chevron-open {
+  transform: rotate(180deg);
+}
+
+/* Profile dropdown */
+
+.gs-header-dropdown {
+  position: absolute;
+  top: calc(100% + 16px);
+  right: 0;
+  z-index: 50;
+
+  width: min(285px, calc(100vw - 32px));
+  overflow: hidden;
+
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 15px;
+  background: var(--surface, #ffffff);
+
+  box-shadow: 0 15px 45px rgba(15, 23, 42, 0.15);
+
+  animation: gsProfileAppear 160ms ease-out;
+}
+
+.gs-header-dropdown-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 24px 18px;
+  border-bottom: 1px solid var(--border, #e2e8f0);
+  text-align: center;
+}
+
+.gs-header-avatar-large {
+  width: 58px;
+  height: 58px;
+  font-size: 22px;
+}
+
+.gs-header-dropdown-top > strong {
+  color: var(--text-primary, #0f172a);
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.gs-header-dropdown-top > span {
+  color: var(--text-secondary, #64748b);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.gs-header-dropdown-details {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 20px;
+}
+
+.gs-header-dropdown-details > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+}
+
+.gs-header-dropdown-details svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--gold, #c9a66b);
+}
+
+.gs-header-dropdown-details span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  color: var(--text-secondary, #64748b);
+  font-size: 11px;
+}
+
+.gs-header-dropdown-details strong {
+  color: var(--text-primary, #0f172a);
+  font-size: 12px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.gs-header-dropdown-footer {
+  padding: 12px;
+  border-top: 1px solid var(--border, #e2e8f0);
+}
+
+.gs-header-dropdown-footer button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(220, 38, 38, 0.06);
+  color: #dc2626;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.gs-header-dropdown-footer button:hover {
+  background: rgba(220, 38, 38, 0.12);
+}
+
+@keyframes gsProfileAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dark mode */
+
+[data-theme="dark"] .gs-header-avatar {
+  color: #e0bf85;
+}
+
+[data-theme="dark"] .gs-header-dropdown-footer button {
+  color: #fca5a5;
+}
+
+/* Responsive header */
+
+@media (max-width: 900px) {
+
+  .gs-header-desktop-toggle {
+    display: none;
+  }
+
+  .gs-header-mobile-toggle {
+    display: flex;
+  }
+
+  .gs-header {
+    padding: 12px 18px;
+    min-height: 68px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .gs-header {
+    gap: 10px;
+    padding: 10px 14px;
+  }
+
+  .gs-header-left,
+  .gs-header-right {
+    gap: 10px;
+  }
+
+  .gs-header-date,
+  .gs-header-divider,
+  .gs-header-user-info {
+    display: none;
+  }
+
+  .gs-header-breadcrumb > span,
+  .gs-header-breadcrumb > svg {
+    display: none;
+  }
+
+  .gs-header-breadcrumb {
+    font-size: 13px;
+  }
+
+}
+
+.gs-header button:focus-visible {
+  outline: 2px solid var(--gold, #c9a66b);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-header-dropdown {
+    animation: none;
+  }
+
+  .gs-header-profile-button > svg {
+    transition: none;
+  }
+}

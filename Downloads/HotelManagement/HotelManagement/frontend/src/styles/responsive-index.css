@@ -1,0 +1,35 @@
+
+/* ======================================================
+   GRANDSTAY HOTEL MANAGEMENT SYSTEM
+   GLOBAL RESPONSIVE STYLESHEET ENTRY POINT
+   ====================================================== */
+
+
+/* 1. Global responsive foundation */
+
+@import "./responsive.css";
+
+
+/* 2. Responsive sidebar */
+
+@import "./sidebar-responsive.css";
+
+
+/* 3. Responsive header */
+
+@import "./header-responsive.css";
+
+
+/* 4. Responsive tables, cards and charts */
+
+@import "./components-responsive.css";
+
+
+/* 5. Responsive forms and modals */
+
+@import "./forms-responsive.css";
+
+
+/* ======================================================
+   END OF RESPONSIVE ENTRY POINT
+   ====================================================== */

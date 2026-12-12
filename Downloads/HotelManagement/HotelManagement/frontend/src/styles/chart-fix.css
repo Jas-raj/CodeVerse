@@ -1,0 +1,233 @@
+
+/* ======================================================
+   GRANDSTAY GLOBAL RECHARTS CORRECTION
+   ====================================================== */
+
+
+/* ======================================================
+   1. RESPONSIVE CHART CONTAINER
+   ====================================================== */
+
+.gs-app-content .recharts-responsive-container {
+    display: block;
+
+    min-width: 0 !important;
+    max-width: 100%;
+
+    overflow: visible;
+}
+
+
+/* ======================================================
+   2. RECHARTS INTERNAL WRAPPER
+   ====================================================== */
+
+.gs-app-content .recharts-wrapper {
+    position: relative;
+
+    display: block;
+
+    min-width: 0 !important;
+
+    max-width: none !important;
+
+    overflow: visible;
+}
+
+
+/* ======================================================
+   3. CHART SVG SURFACE
+   ====================================================== */
+
+.gs-app-content .recharts-surface {
+    display: block;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+}
+
+
+/* ======================================================
+   4. CHART LEGENDS
+   ====================================================== */
+
+.gs-app-content .recharts-default-legend {
+    display: block !important;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    text-align: center;
+
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+}
+
+.gs-app-content .recharts-legend-item {
+    display: inline-block !important;
+
+    margin-right: 12px !important;
+    margin-bottom: 5px;
+
+    white-space: nowrap !important;
+
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+}
+
+.gs-app-content .recharts-legend-item-text {
+    font-family: "Inter", Arial, sans-serif;
+
+    font-size: 12px;
+
+    white-space: nowrap !important;
+
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+}
+
+
+/* ======================================================
+   5. LEGEND ICONS
+   ====================================================== */
+
+.gs-app-content .recharts-legend-item svg {
+    display: inline-block;
+
+    vertical-align: middle;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    flex-shrink: 0;
+}
+
+
+/* ======================================================
+   6. AXIS LABELS
+   ====================================================== */
+
+.gs-app-content .recharts-cartesian-axis-tick-value {
+    font-family: "Inter", Arial, sans-serif;
+
+    font-size: 11px;
+}
+
+
+/* ======================================================
+   7. TOOLTIP
+   ====================================================== */
+
+.gs-app-content .recharts-tooltip-wrapper {
+    z-index: 10;
+
+    pointer-events: none;
+}
+
+.gs-app-content .recharts-default-tooltip {
+    border-radius: 10px;
+
+    font-family: "Inter", Arial, sans-serif;
+
+    font-size: 12px;
+
+    box-shadow:
+        0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+
+/* ======================================================
+   8. CHART PANEL SIZING
+   ====================================================== */
+
+.gs-app-content :is(
+    .dashboard-panel,
+    .gs-chart-panel,
+    .gs-driver-chart-panel,
+    .gs-employee-chart-panel,
+    .gs-department-chart-panel,
+    .gs-payment-chart-panel,
+    .gs-payment-chart-card,
+    .gs-report-chart-panel,
+    .gs-audit-chart-panel
+) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* ======================================================
+   9. ANALYTICS GRID SIZING
+   ====================================================== */
+
+.gs-app-content :is(
+    .gs-dashboard-charts,
+    .gs-dashboard-charts-grid,
+    .gs-driver-analytics-grid,
+    .gs-payment-analytics-grid,
+    .gs-payments-analytics-grid,
+    .gs-payment-charts,
+    .gs-employee-analytics-grid,
+    .gs-department-analytics-grid,
+    .gs-reports-charts-grid,
+    .gs-audit-charts-grid
+) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.gs-app-content :is(
+    .gs-dashboard-charts,
+    .gs-dashboard-charts-grid,
+    .gs-driver-analytics-grid,
+    .gs-payment-analytics-grid,
+    .gs-payments-analytics-grid,
+    .gs-payment-charts,
+    .gs-employee-analytics-grid,
+    .gs-department-analytics-grid,
+    .gs-reports-charts-grid,
+    .gs-audit-charts-grid
+) > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* ======================================================
+   10. MOBILE CHART LAYOUT
+   ====================================================== */
+
+@media (max-width: 767px) {
+
+    .gs-app-content .recharts-legend-item-text {
+        font-size: 11px;
+    }
+
+    .gs-app-content .recharts-cartesian-axis-tick-value {
+        font-size: 10px;
+    }
+
+    .gs-app-content :is(
+        .gs-dashboard-charts,
+        .gs-dashboard-charts-grid,
+        .gs-driver-analytics-grid,
+        .gs-payment-analytics-grid,
+        .gs-payments-analytics-grid,
+        .gs-payment-charts,
+        .gs-employee-analytics-grid,
+        .gs-department-analytics-grid,
+        .gs-reports-charts-grid,
+        .gs-audit-charts-grid
+    ) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}

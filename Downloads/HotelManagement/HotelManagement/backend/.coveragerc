@@ -1,0 +1,38 @@
+[run]
+
+branch = True
+
+source =
+    accounts
+    audit
+    bookings
+    core
+    customers
+    departments
+    drivers
+    employees
+    housekeeping
+    payments
+    reports
+    rooms
+
+omit =
+    */migrations/*
+    */tests.py
+    */tests/*
+    */integration_tests/*
+    */admin.py
+    */apps.py
+    */__init__.py
+
+[report]
+
+show_missing = True
+
+skip_covered = False
+
+precision = 2
+
+[html]
+
+directory = htmlcov

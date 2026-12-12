@@ -1,0 +1,1034 @@
+
+/* ======================================================
+   GRANDSTAY HOTEL MANAGEMENT SYSTEM
+   RESPONSIVE TABLES, CARDS AND CHARTS
+   ====================================================== */
+
+
+/* ======================================================
+   1. RESPONSIVE COMPONENT VARIABLES
+   ====================================================== */
+
+:root {
+    --gs-component-gap: 20px;
+    --gs-component-gap-tablet: 16px;
+    --gs-component-gap-mobile: 12px;
+
+    --gs-component-radius: 16px;
+
+    --gs-table-scrollbar: #cbd5e1;
+}
+
+
+/* ======================================================
+   2. PAGE CONTAINER QUERIES
+   ====================================================== */
+
+:is(
+    .gs-dashboard-page,
+    .gs-rooms-page,
+    .gs-bookings-page,
+    .gs-customers-page,
+    .gs-payments-page,
+    .gs-employees-page,
+    .gs-departments-page,
+    .gs-drivers-page,
+    .gs-reports-page,
+    .gs-audit-page,
+    .hk-page
+) {
+    container-type: inline-size;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* ======================================================
+   3. STATISTICS GRID FOUNDATION
+   ====================================================== */
+
+:is(
+    .gs-dashboard-stats,
+    .gs-dashboard-stat-grid,
+    .gs-rooms-stats-grid,
+    .gs-room-stats-grid,
+    .gs-bookings-stat-grid,
+    .gs-customers-stat-grid,
+    .gs-customers-stats-grid,
+    .gs-payments-stats-grid,
+    .gs-payment-stats-grid,
+    .gs-employee-stats-grid,
+    .gs-employees-stats-grid,
+    .gs-department-stats-grid,
+    .gs-departments-stats-grid,
+    .gs-driver-stats-grid,
+    .gs-audit-stats-grid,
+    .gs-reports-stats-grid,
+    .hk-stats-grid
+) {
+    min-width: 0;
+    max-width: 100%;
+
+    gap: var(--gs-component-gap);
+}
+
+:is(
+    .gs-dashboard-stats,
+    .gs-dashboard-stat-grid,
+    .gs-rooms-stats-grid,
+    .gs-room-stats-grid,
+    .gs-bookings-stat-grid,
+    .gs-customers-stat-grid,
+    .gs-customers-stats-grid,
+    .gs-payments-stats-grid,
+    .gs-payment-stats-grid,
+    .gs-employee-stats-grid,
+    .gs-employees-stats-grid,
+    .gs-department-stats-grid,
+    .gs-departments-stats-grid,
+    .gs-driver-stats-grid,
+    .gs-audit-stats-grid,
+    .gs-reports-stats-grid,
+    .hk-stats-grid
+) > * {
+    min-width: 0;
+}
+
+
+/* ======================================================
+   4. STATISTICS CARD CONTENT
+   ====================================================== */
+
+:is(
+    .gs-stat-card,
+    .gs-driver-stat-card,
+    .gs-employee-stat-card,
+    .gs-department-stat-card,
+    .hk-stat-card,
+    .stat-card
+) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+:is(
+    .gs-stat-card,
+    .gs-driver-stat-card,
+    .gs-employee-stat-card,
+    .gs-department-stat-card,
+    .hk-stat-card,
+    .stat-card
+) :is(h2, h3, p, small) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+:is(
+    .gs-stat-icon,
+    .gs-driver-stat-icon,
+    .gs-employee-stat-icon,
+    .gs-department-stat-icon,
+    .hk-stat-icon
+) {
+    flex-shrink: 0;
+}
+
+
+/* ======================================================
+   5. MANAGEMENT CARD GRIDS
+   ====================================================== */
+
+:is(
+    .gs-room-grid,
+    .gs-rooms-grid,
+    .gs-customer-grid,
+    .gs-customers-grid,
+    .gs-employee-grid,
+    .gs-employees-grid,
+    .gs-department-grid,
+    .gs-departments-grid,
+    .gs-driver-grid,
+    .gs-booking-room-grid,
+    .hk-task-grid
+) {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: var(--gs-component-gap);
+
+    width: 100%;
+    min-width: 0;
+}
+
+:is(
+    .gs-room-grid,
+    .gs-rooms-grid,
+    .gs-customer-grid,
+    .gs-customers-grid,
+    .gs-employee-grid,
+    .gs-employees-grid,
+    .gs-department-grid,
+    .gs-departments-grid,
+    .gs-driver-grid,
+    .gs-booking-room-grid,
+    .hk-task-grid
+) > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* ======================================================
+   6. INDIVIDUAL MANAGEMENT CARDS
+   ====================================================== */
+
+:is(
+    .gs-room-card,
+    .gs-customer-card,
+    .gs-employee-card,
+    .gs-department-card,
+    .gs-driver-card,
+    .gs-booking-room-card,
+    .hk-task-card
+) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+:is(
+    .gs-room-card,
+    .gs-customer-card,
+    .gs-employee-card,
+    .gs-department-card,
+    .gs-driver-card,
+    .hk-task-card
+) :is(h2, h3, h4, p) {
+    overflow-wrap: anywhere;
+}
+
+
+/* ======================================================
+   7. CARD IMAGE RESPONSIVENESS
+   ====================================================== */
+
+:is(
+    .gs-room-card-image,
+    .gs-room-image,
+    .gs-booking-room-image
+) {
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+}
+
+:is(
+    .gs-room-card-image,
+    .gs-room-image,
+    .gs-booking-room-image
+) img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* ======================================================
+   8. CARD ACTIONS
+   ====================================================== */
+
+:is(
+    .gs-room-card-actions,
+    .gs-customer-card-actions,
+    .gs-employee-card-actions,
+    .gs-department-card-actions,
+    .gs-driver-card-actions,
+    .hk-card-actions
+) {
+    min-width: 0;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+:is(
+    .gs-room-card-actions,
+    .gs-customer-card-actions,
+    .gs-employee-card-actions,
+    .gs-department-card-actions,
+    .gs-driver-card-actions,
+    .hk-card-actions
+) button {
+    max-width: 100%;
+}
+
+
+/* ======================================================
+   9. PROFILE AND AVATAR CONTENT
+   ====================================================== */
+
+:is(
+    .gs-customer-avatar,
+    .gs-employee-avatar,
+    .gs-driver-avatar,
+    .gs-department-avatar,
+    .gs-booking-guest-avatar
+) {
+    flex-shrink: 0;
+}
+
+:is(
+    .gs-driver-card-profile-info,
+    .gs-driver-table-profile-info,
+    .gs-employee-profile-info,
+    .gs-customer-profile-info
+) {
+    min-width: 0;
+}
+
+:is(
+    .gs-driver-card-profile-info,
+    .gs-driver-table-profile-info,
+    .gs-employee-profile-info,
+    .gs-customer-profile-info
+) :is(h3, strong, span, p) {
+    overflow-wrap: anywhere;
+}
+
+
+/* ======================================================
+   10. DATA TABLE CONTAINERS
+   ====================================================== */
+
+:is(
+    .table-wrapper,
+    .table-container,
+    .table-responsive,
+    .management-table-wrapper,
+    .gs-room-table-wrapper,
+    .gs-rooms-table-wrapper,
+    .gs-bookings-table-wrapper,
+    .gs-customer-table-wrapper,
+    .gs-customers-table-wrapper,
+    .gs-payment-table-wrapper,
+    .gs-payments-table-wrapper,
+    .gs-employee-table-wrapper,
+    .gs-employees-table-wrapper,
+    .gs-department-table-wrapper,
+    .gs-departments-table-wrapper,
+    .gs-driver-table-wrapper,
+    .gs-audit-table-wrapper,
+    .gs-reports-table-wrapper,
+    .hk-table-wrapper
+) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    overscroll-behavior-x: contain;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        var(--gs-table-scrollbar)
+        transparent;
+}
+
+
+/* ======================================================
+   11. TABLE MINIMUM WIDTHS
+   ====================================================== */
+
+/*
+   Preserve readable columns.
+
+   On smaller screens, the table scrolls horizontally
+   inside its wrapper instead of shrinking every column.
+*/
+
+:is(
+    .gs-room-table-wrapper,
+    .gs-rooms-table-wrapper
+) table {
+    min-width: 760px;
+}
+
+.gs-bookings-table-wrapper table {
+    min-width: 1100px;
+}
+
+:is(
+    .gs-customer-table-wrapper,
+    .gs-customers-table-wrapper
+) table {
+    min-width: 950px;
+}
+
+:is(
+    .gs-payment-table-wrapper,
+    .gs-payments-table-wrapper
+) table {
+    min-width: 1000px;
+}
+
+:is(
+    .gs-employee-table-wrapper,
+    .gs-employees-table-wrapper
+) table {
+    min-width: 1000px;
+}
+
+:is(
+    .gs-department-table-wrapper,
+    .gs-departments-table-wrapper
+) table {
+    min-width: 760px;
+}
+
+.gs-driver-table-wrapper table {
+    min-width: 1050px;
+}
+
+.gs-audit-table-wrapper table {
+    min-width: 1050px;
+}
+
+.gs-reports-table-wrapper table {
+    min-width: 760px;
+}
+
+.hk-table-wrapper table {
+    min-width: 1000px;
+}
+
+
+/* ======================================================
+   12. TABLE CELL ALIGNMENT
+   ====================================================== */
+
+:is(
+    .gs-bookings-table,
+    .gs-customers-table,
+    .gs-payments-table,
+    .gs-employees-table,
+    .gs-departments-table,
+    .gs-driver-table,
+    .hk-table
+) :is(th, td) {
+    vertical-align: middle;
+}
+
+:is(
+    .gs-bookings-table,
+    .gs-customers-table,
+    .gs-payments-table,
+    .gs-employees-table,
+    .gs-departments-table,
+    .gs-driver-table,
+    .hk-table
+) th {
+    white-space: nowrap;
+}
+
+
+/* ======================================================
+   13. TABLE ACTION BUTTONS
+   ====================================================== */
+
+:is(
+    .booking-actions,
+    .gs-booking-actions,
+    .gs-customer-table-actions,
+    .gs-employee-table-actions,
+    .gs-department-table-actions,
+    .gs-driver-table-actions,
+    .table-actions
+) {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+}
+
+:is(
+    .booking-actions,
+    .gs-booking-actions,
+    .gs-driver-table-actions,
+    .table-actions
+) button {
+    flex-shrink: 0;
+}
+
+
+/* ======================================================
+   14. TABLE SCROLLBAR APPEARANCE
+   ====================================================== */
+
+:is(
+    .table-wrapper,
+    .table-container,
+    .table-responsive,
+    .gs-bookings-table-wrapper,
+    .gs-customers-table-wrapper,
+    .gs-payments-table-wrapper,
+    .gs-driver-table-wrapper,
+    .gs-audit-table-wrapper,
+    .hk-table-wrapper
+)::-webkit-scrollbar {
+    height: 7px;
+}
+
+:is(
+    .table-wrapper,
+    .table-container,
+    .table-responsive,
+    .gs-bookings-table-wrapper,
+    .gs-customers-table-wrapper,
+    .gs-payments-table-wrapper,
+    .gs-driver-table-wrapper,
+    .gs-audit-table-wrapper,
+    .hk-table-wrapper
+)::-webkit-scrollbar-thumb {
+    background: var(--gs-table-scrollbar);
+
+    border-radius: 10px;
+}
+
+
+/* ======================================================
+   15. ANALYTICS GRID FOUNDATION
+   ====================================================== */
+
+:is(
+    .gs-dashboard-charts,
+    .gs-dashboard-charts-grid,
+    .gs-driver-analytics-grid,
+    .gs-payment-analytics-grid,
+    .gs-payments-analytics-grid,
+    .gs-employee-analytics-grid,
+    .gs-department-analytics-grid,
+    .gs-reports-charts-grid,
+    .gs-audit-charts-grid
+) {
+    min-width: 0;
+    max-width: 100%;
+
+    gap: var(--gs-component-gap);
+}
+
+:is(
+    .gs-dashboard-charts,
+    .gs-dashboard-charts-grid,
+    .gs-driver-analytics-grid,
+    .gs-payment-analytics-grid,
+    .gs-payments-analytics-grid,
+    .gs-employee-analytics-grid,
+    .gs-department-analytics-grid,
+    .gs-reports-charts-grid,
+    .gs-audit-charts-grid
+) > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* ======================================================
+   16. CHART PANELS
+   ====================================================== */
+
+:is(
+    .dashboard-panel,
+    .gs-chart-panel,
+    .gs-driver-chart-panel,
+    .gs-employee-chart-panel,
+    .gs-department-chart-panel,
+    .gs-payment-chart-panel,
+    .gs-report-chart-panel,
+    .gs-audit-chart-panel
+) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* ======================================================
+   17. RECHARTS RESPONSIVENESS
+   ====================================================== */
+
+.recharts-responsive-container {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.recharts-wrapper {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.recharts-surface {
+    max-width: 100%;
+}
+
+.recharts-default-legend {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 8px;
+}
+
+.recharts-legend-item {
+    margin-right: 0;
+}
+
+.recharts-legend-item-text {
+    font-size: 12px;
+}
+
+.recharts-cartesian-axis-tick-value {
+    font-size: 11px;
+}
+
+.recharts-tooltip-wrapper {
+    z-index: 5;
+}
+
+.recharts-default-tooltip {
+    max-width: min(280px, 80vw);
+
+    white-space: normal !important;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ======================================================
+   18. SEARCH AND FILTER CONTAINERS
+   ====================================================== */
+
+:is(
+    .management-toolbar,
+    .gs-bookings-toolbar,
+    .gs-customers-toolbar,
+    .gs-payments-toolbar,
+    .gs-employees-toolbar,
+    .gs-departments-toolbar,
+    .gs-driver-filters,
+    .gs-rooms-filters,
+    .gs-audit-filters,
+    .gs-reports-filters,
+    .hk-filters
+) {
+    min-width: 0;
+    max-width: 100%;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+:is(
+    .gs-bookings-search,
+    .gs-customers-search,
+    .gs-payments-search,
+    .gs-employees-search,
+    .gs-departments-search,
+    .gs-driver-search,
+    .gs-rooms-search,
+    .hk-search
+) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+:is(
+    .gs-bookings-search,
+    .gs-customers-search,
+    .gs-payments-search,
+    .gs-employees-search,
+    .gs-departments-search,
+    .gs-driver-search,
+    .gs-rooms-search,
+    .hk-search
+) input {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ======================================================
+   19. VIEW SWITCHERS
+   ====================================================== */
+
+:is(
+    .gs-driver-view-switch,
+    .gs-room-view-switch,
+    .gs-customer-view-switch,
+    .gs-employee-view-switch,
+    .gs-department-view-switch,
+    .hk-view-switch
+) {
+    display: inline-flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    flex-shrink: 0;
+
+    max-width: 100%;
+}
+
+
+/* ======================================================
+   20. PAGINATION
+   ====================================================== */
+
+:is(
+    .pagination,
+    .pagination-container,
+    .gs-driver-pagination,
+    .gs-customer-pagination,
+    .gs-employee-pagination,
+    .gs-department-pagination,
+    .hk-pagination,
+    .table-footer
+) {
+    min-width: 0;
+    max-width: 100%;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+:is(
+    .pagination-controls,
+    .gs-driver-pagination-controls
+) {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+
+/* ======================================================
+   21. HOUSEKEEPING KANBAN BOARD
+   ====================================================== */
+
+/*
+   Keep Kanban columns readable.
+
+   The board scrolls independently on narrow screens.
+*/
+
+.hk-kanban-board {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    overscroll-behavior-x: contain;
+}
+
+.hk-kanban-board > * {
+    min-width: 240px;
+}
+
+
+/* ======================================================
+   22. EMPTY AND LOADING STATES
+   ====================================================== */
+
+:is(
+    .empty-state,
+    .loading-state,
+    .gs-driver-empty,
+    .gs-driver-loading,
+    .gs-customer-empty,
+    .gs-employee-empty,
+    .gs-department-empty,
+    .hk-empty
+) {
+    min-width: 0;
+    max-width: 100%;
+
+    overflow-wrap: anywhere;
+
+    text-align: center;
+}
+
+
+/* ======================================================
+   23. WORKSPACE BELOW 1100PX
+   ====================================================== */
+
+@container (max-width: 1100px) {
+
+    :is(
+        .gs-room-grid,
+        .gs-rooms-grid,
+        .gs-customer-grid,
+        .gs-customers-grid,
+        .gs-employee-grid,
+        .gs-employees-grid,
+        .gs-department-grid,
+        .gs-departments-grid,
+        .gs-driver-grid,
+        .gs-booking-room-grid,
+        .hk-task-grid
+    ) {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 16px;
+    }
+
+    .gs-bookings-stat-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ======================================================
+   24. WORKSPACE BELOW 800PX
+   ====================================================== */
+
+@container (max-width: 800px) {
+
+    :is(
+        .gs-dashboard-stats,
+        .gs-dashboard-stat-grid,
+        .gs-rooms-stats-grid,
+        .gs-room-stats-grid,
+        .gs-bookings-stat-grid,
+        .gs-customers-stat-grid,
+        .gs-customers-stats-grid,
+        .gs-payments-stats-grid,
+        .gs-payment-stats-grid,
+        .gs-employee-stats-grid,
+        .gs-employees-stats-grid,
+        .gs-department-stats-grid,
+        .gs-departments-stats-grid,
+        .gs-driver-stats-grid,
+        .gs-audit-stats-grid,
+        .gs-reports-stats-grid,
+        .hk-stats-grid
+    ) {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 14px;
+    }
+
+    :is(
+        .gs-dashboard-charts,
+        .gs-dashboard-charts-grid,
+        .gs-driver-analytics-grid,
+        .gs-payment-analytics-grid,
+        .gs-payments-analytics-grid,
+        .gs-employee-analytics-grid,
+        .gs-department-analytics-grid,
+        .gs-reports-charts-grid,
+        .gs-audit-charts-grid
+    ) {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 16px;
+    }
+
+}
+
+
+/* ======================================================
+   25. WORKSPACE BELOW 580PX
+   ====================================================== */
+
+@container (max-width: 580px) {
+
+    :is(
+        .gs-room-grid,
+        .gs-rooms-grid,
+        .gs-customer-grid,
+        .gs-customers-grid,
+        .gs-employee-grid,
+        .gs-employees-grid,
+        .gs-department-grid,
+        .gs-departments-grid,
+        .gs-driver-grid,
+        .gs-booking-room-grid,
+        .hk-task-grid
+    ) {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 14px;
+    }
+
+    :is(
+        .gs-bookings-search,
+        .gs-customers-search,
+        .gs-payments-search,
+        .gs-employees-search,
+        .gs-departments-search,
+        .gs-driver-search,
+        .gs-rooms-search,
+        .hk-search
+    ) {
+        flex: 1 1 100%;
+
+        width: 100%;
+    }
+
+    :is(
+        .gs-driver-directory-header,
+        .gs-employee-directory-header,
+        .gs-department-directory-header
+    ) {
+        flex-wrap: wrap;
+
+        gap: 12px;
+    }
+
+    :is(
+        .gs-driver-chart,
+        .gs-employee-chart,
+        .gs-department-chart
+    ) {
+        height: 250px;
+    }
+
+}
+
+
+/* ======================================================
+   26. WORKSPACE BELOW 360PX
+   ====================================================== */
+
+@container (max-width: 360px) {
+
+    :is(
+        .gs-dashboard-stats,
+        .gs-dashboard-stat-grid,
+        .gs-rooms-stats-grid,
+        .gs-room-stats-grid,
+        .gs-bookings-stat-grid,
+        .gs-customers-stat-grid,
+        .gs-customers-stats-grid,
+        .gs-payments-stats-grid,
+        .gs-payment-stats-grid,
+        .gs-employee-stats-grid,
+        .gs-employees-stats-grid,
+        .gs-department-stats-grid,
+        .gs-departments-stats-grid,
+        .gs-driver-stats-grid,
+        .gs-audit-stats-grid,
+        .gs-reports-stats-grid,
+        .hk-stats-grid
+    ) {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 12px;
+    }
+
+    :is(
+        .gs-driver-pagination,
+        .pagination,
+        .table-footer,
+        .hk-pagination
+    ) {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+}
+
+
+/* ======================================================
+   27. MOBILE VIEWPORT IMPROVEMENTS
+   ====================================================== */
+
+@media (max-width: 767px) {
+
+    :root {
+        --gs-component-gap: 14px;
+    }
+
+    .recharts-legend-item-text {
+        font-size: 11px;
+    }
+
+    .recharts-cartesian-axis-tick-value {
+        font-size: 10px;
+    }
+
+    :is(
+        .gs-driver-chart-panel,
+        .gs-employee-chart-panel,
+        .gs-department-chart-panel,
+        .dashboard-panel
+    ) {
+        min-width: 0;
+    }
+
+}
+
+
+/* ======================================================
+   28. TOUCH SCREEN ACCESSIBILITY
+   ====================================================== */
+
+@media (pointer: coarse) {
+
+    :is(
+        .gs-driver-action-button,
+        .gs-employee-action-button,
+        .gs-department-action-button,
+        .gs-booking-action,
+        .hk-icon-button
+    ) {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    :is(
+        .pagination-controls,
+        .gs-driver-pagination-controls
+    ) button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+}
+
+
+/* ======================================================
+   END OF RESPONSIVE COMPONENT STYLESHEET
+   ====================================================== */

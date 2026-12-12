@@ -1,0 +1,160 @@
+
+/* ======================================================
+   GRANDSTAY BACKGROUND REFRESH INDICATOR
+   ====================================================== */
+
+.gs-refresh-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* Refresh status */
+
+.gs-refresh-status {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    min-width: 0;
+
+    color: var(--text-secondary, #64748b);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.gs-refresh-status svg {
+    flex-shrink: 0;
+}
+
+.gs-refresh-status span {
+    overflow-wrap: anywhere;
+}
+
+.gs-refresh-error {
+    color: #b45309;
+}
+
+
+/* Refresh button */
+
+.gs-refresh-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 42px;
+
+    padding: 10px 16px;
+
+    background: var(--surface, #ffffff);
+
+    color: var(--text-primary, #0f172a);
+
+    border: 1px solid var(--border, #e2e8f0);
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.gs-refresh-button:disabled {
+    opacity: 0.65;
+
+    cursor: not-allowed;
+}
+
+.gs-refresh-button:focus-visible {
+    outline: 2px solid #b58e50;
+
+    outline-offset: 3px;
+}
+
+
+/* Desktop hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .gs-refresh-button:not(:disabled):hover {
+        background: var(--surface-hover, #f8fafc);
+
+        border-color: #c9a66b;
+
+        box-shadow:
+            0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+}
+
+
+/* Refresh animation */
+
+.gs-refresh-spinning {
+    animation:
+        gs-refresh-spin 900ms linear infinite;
+}
+
+@keyframes gs-refresh-spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 580px) {
+
+    .gs-refresh-container {
+        align-items: flex-start;
+    }
+
+    .gs-refresh-status {
+        flex: 1 1 100%;
+    }
+
+    .gs-refresh-button {
+        min-height: 44px;
+    }
+
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gs-refresh-spinning {
+        animation: none;
+    }
+
+    .gs-refresh-button {
+        transition: none;
+    }
+
+}

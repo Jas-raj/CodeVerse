@@ -1,0 +1,688 @@
+
+/* ======================================================
+   GRANDSTAY HOTEL MANAGEMENT SYSTEM
+   GLOBAL LOADING SKELETON DESIGN SYSTEM
+   ====================================================== */
+
+
+/* ======================================================
+   1. SKELETON VARIABLES
+   ====================================================== */
+
+:root {
+    --gs-skeleton-base: #e2e8f0;
+    --gs-skeleton-highlight: #f1f5f9;
+
+    --gs-skeleton-surface:
+        var(--surface, #ffffff);
+
+    --gs-skeleton-border:
+        var(--border, #e2e8f0);
+
+    --gs-skeleton-gap: 20px;
+    --gs-skeleton-radius: 16px;
+
+    --gs-skeleton-duration: 1.6s;
+}
+
+
+/* ======================================================
+   2. BASE SKELETON
+   ====================================================== */
+
+.gs-skeleton {
+    position: relative;
+
+    display: block;
+
+    min-width: 0;
+    max-width: 100%;
+
+    overflow: hidden;
+
+    background-color: var(--gs-skeleton-base);
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.gs-skeleton::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gs-skeleton-highlight),
+        transparent
+    );
+
+    transform: translateX(-100%);
+
+    animation:
+        gs-skeleton-shimmer
+        var(--gs-skeleton-duration)
+        ease-in-out
+        infinite;
+}
+
+
+/* ======================================================
+   3. SHIMMER ANIMATION
+   ====================================================== */
+
+@keyframes gs-skeleton-shimmer {
+
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+
+}
+
+
+/* ======================================================
+   4. TEXT AND AVATAR
+   ====================================================== */
+
+.gs-skeleton-text {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.gs-skeleton-avatar,
+.gs-skeleton-fixed {
+    flex-shrink: 0;
+}
+
+
+/* ======================================================
+   5. PAGE CONTAINER
+   ====================================================== */
+
+.gs-skeleton-page {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    container-type: inline-size;
+}
+
+.gs-skeleton-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ======================================================
+   6. PAGE HEADER
+   ====================================================== */
+
+.gs-skeleton-page-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+}
+
+.gs-skeleton-page-heading {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: 12px;
+
+    max-width: 420px;
+    min-width: 0;
+}
+
+
+/* ======================================================
+   7. STATISTICS GRID
+   ====================================================== */
+
+.gs-skeleton-stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            var(--gs-skeleton-stat-columns, 4),
+            minmax(0, 1fr)
+        );
+
+    gap: var(--gs-skeleton-gap);
+
+    min-width: 0;
+}
+
+.gs-skeleton-stat-card {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    min-width: 0;
+    min-height: 160px;
+
+    padding: 20px;
+
+    background: var(--gs-skeleton-surface);
+
+    border: 1px solid var(--gs-skeleton-border);
+
+    border-radius: var(--gs-skeleton-radius);
+}
+
+.gs-skeleton-stat-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+
+/* ======================================================
+   8. MANAGEMENT CARD GRID
+   ====================================================== */
+
+.gs-skeleton-card-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: var(--gs-skeleton-gap);
+
+    min-width: 0;
+}
+
+.gs-skeleton-card {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+
+    min-width: 0;
+
+    padding: 20px;
+
+    background: var(--gs-skeleton-surface);
+
+    border: 1px solid var(--gs-skeleton-border);
+
+    border-radius: var(--gs-skeleton-radius);
+}
+
+.gs-skeleton-card-header {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.gs-skeleton-card-heading {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.gs-skeleton-card-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+.gs-skeleton-card-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: auto;
+
+    min-width: 0;
+}
+
+.gs-skeleton-card-actions > :first-child {
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+/* ======================================================
+   9. FILTER TOOLBAR
+   ====================================================== */
+
+.gs-skeleton-toolbar {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.gs-skeleton-search {
+    flex: 1 1 220px;
+
+    min-width: 0;
+}
+
+
+/* ======================================================
+   10. TABLE SKELETON
+   ====================================================== */
+
+.gs-skeleton-table-wrapper {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    background: var(--gs-skeleton-surface);
+
+    border: 1px solid var(--gs-skeleton-border);
+
+    border-radius: var(--gs-skeleton-radius);
+}
+
+.gs-skeleton-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    table-layout: fixed;
+}
+
+.gs-skeleton-table thead {
+    background: var(--surface-hover, #f8fafc);
+}
+
+.gs-skeleton-table th {
+    padding: 18px 16px;
+
+    text-align: left;
+}
+
+.gs-skeleton-table td {
+    height: 68px;
+
+    padding: 14px 16px;
+
+    border-top:
+        1px solid var(--gs-skeleton-border);
+}
+
+.gs-skeleton-table-profile {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 0;
+}
+
+
+/* ======================================================
+   11. CHART GRID
+   ====================================================== */
+
+.gs-skeleton-chart-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: var(--gs-skeleton-gap);
+
+    min-width: 0;
+}
+
+.gs-skeleton-chart-panel {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+
+    min-width: 0;
+
+    padding: 20px;
+
+    background: var(--gs-skeleton-surface);
+
+    border: 1px solid var(--gs-skeleton-border);
+
+    border-radius: var(--gs-skeleton-radius);
+}
+
+.gs-skeleton-chart-heading {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.gs-skeleton-chart {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ======================================================
+   12. BAR CHART SKELETON
+   ====================================================== */
+
+.gs-skeleton-bars {
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: space-around;
+
+    gap: 12px;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 12px;
+
+    border-bottom:
+        1px solid var(--gs-skeleton-border);
+}
+
+.gs-skeleton-bars > * {
+    flex: 1;
+
+    min-width: 0;
+    max-width: 45px;
+}
+
+
+/* ======================================================
+   13. PIE CHART SKELETON
+   ====================================================== */
+
+.gs-skeleton-pie-wrapper {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+}
+
+.gs-skeleton-pie {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: min(210px, 85%);
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: var(--gs-skeleton-base);
+
+    overflow: hidden;
+}
+
+.gs-skeleton-pie::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gs-skeleton-highlight),
+        transparent
+    );
+
+    animation:
+        gs-skeleton-shimmer
+        var(--gs-skeleton-duration)
+        ease-in-out
+        infinite;
+}
+
+.gs-skeleton-pie-hole {
+    position: relative;
+
+    z-index: 1;
+
+    width: 65%;
+    height: 65%;
+
+    border-radius: 50%;
+
+    background: var(--gs-skeleton-surface);
+}
+
+
+/* ======================================================
+   14. CHART LEGEND
+   ====================================================== */
+
+.gs-skeleton-chart-legend {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 14px;
+}
+
+.gs-skeleton-legend-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+}
+
+
+/* ======================================================
+   15. FORM SKELETON
+   ====================================================== */
+
+.gs-skeleton-form {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.gs-skeleton-form-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    min-width: 0;
+}
+
+
+/* ======================================================
+   16. SCREEN READER ACCESSIBILITY
+   ====================================================== */
+
+.gs-skeleton-sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+
+    border: 0;
+}
+
+
+/* ======================================================
+   17. CONTAINER RESPONSIVENESS
+   ====================================================== */
+
+@container (max-width: 1100px) {
+
+    .gs-skeleton-card-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .gs-skeleton-stats-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@container (max-width: 800px) {
+
+    .gs-skeleton-stats-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .gs-skeleton-chart-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+}
+
+@container (max-width: 580px) {
+
+    .gs-skeleton-card-grid,
+    .gs-skeleton-form {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .gs-skeleton-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .gs-skeleton-page-heading {
+        width: 100%;
+    }
+
+    .gs-skeleton-search {
+        flex-basis: 100%;
+    }
+
+}
+
+@container (max-width: 360px) {
+
+    .gs-skeleton-stats-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+}
+
+
+/* ======================================================
+   18. MOBILE RESPONSIVENESS
+   ====================================================== */
+
+@media (max-width: 767px) {
+
+    :root {
+        --gs-skeleton-gap: 12px;
+    }
+
+    .gs-skeleton-content {
+        gap: 18px;
+    }
+
+    .gs-skeleton-card,
+    .gs-skeleton-stat-card,
+    .gs-skeleton-chart-panel {
+        padding: 16px;
+    }
+
+    .gs-skeleton-form {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+}
+
+
+/* ======================================================
+   19. REDUCED MOTION
+   ====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gs-skeleton::after,
+    .gs-skeleton-pie::after {
+        animation: none;
+
+        display: none;
+    }
+
+}
+
+
+/* ======================================================
+   END OF GLOBAL SKELETON SYSTEM
+   ====================================================== */

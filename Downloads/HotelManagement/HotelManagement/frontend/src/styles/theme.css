@@ -1,0 +1,182 @@
+
+:root {
+  --primary: #0f172a;
+  --primary-light: #1e293b;
+  --gold: #c9a66b;
+  --gold-hover: #b58e50;
+
+  --background: #f8f5ef;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
+
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
+
+  --sidebar-background: #0f172a;
+  --sidebar-text: #cbd5e1;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+
+  --transition: 200ms ease;
+
+  --font-body: "Inter", Arial, sans-serif;
+  --font-heading: "Playfair Display", Georgia, serif;
+}
+
+[data-theme="dark"] {
+  --background: #0b1120;
+  --surface: #111c30;
+  --surface-hover: #1e293b;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border: #334155;
+
+  --sidebar-background: #080f1e;
+  --sidebar-text: #cbd5e1;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.gs-card {
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 24px;
+  transition:
+    box-shadow var(--transition),
+    background var(--transition);
+}
+
+.gs-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.gs-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.gs-button-primary {
+  background: var(--gold);
+  color: #0f172a;
+}
+
+.gs-button-primary:hover {
+  background: var(--gold-hover);
+}
+
+.gs-button-secondary {
+  background: var(--surface);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.gs-button-secondary:hover {
+  background: var(--surface-hover);
+}
+
+.gs-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gs-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  transition: var(--transition);
+}
+
+.gs-input:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.gs-button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.gs-page-title {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+}
+
+.gs-page-subtitle {
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.gs-fade-in {
+  animation: gsFadeIn 350ms ease both;
+}
+
+@keyframes gsFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .gs-card {
+    padding: 16px;
+  }
+
+  .gs-button {
+    padding: 10px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-fade-in {
+    animation: none;
+  }
+
+  .gs-card,
+  .gs-button,
+  .gs-input {
+    transition: none;
+  }
+}

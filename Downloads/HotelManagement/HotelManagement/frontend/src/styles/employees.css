@@ -1,0 +1,1611 @@
+
+/* ==========================================
+   GRANDSTAY — EMPLOYEE MANAGEMENT
+   ========================================== */
+
+.gs-employees-page {
+    --emp-gold: #c9a66b;
+    --emp-navy: #14283c;
+    --emp-surface: var(--surface, #ffffff);
+    --emp-text: var(--text-primary, #0f172a);
+    --emp-muted: var(--text-secondary, #64748b);
+    --emp-border: var(--border, #e2e8f0);
+
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+    padding: 28px;
+    box-sizing: border-box;
+    background: var(--background, #f8f5ef);
+    color: var(--emp-text);
+}
+
+.gs-employees-page *,
+.gs-employee-card *,
+.gs-employee-profile-details * {
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   PAGE HEADER
+   ========================================== */
+
+.gs-employees-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.gs-employees-eyebrow {
+    margin-bottom: 9px;
+    color: #a17c42;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+.gs-employees-header h1 {
+    margin: 0;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 34px;
+    font-weight: 600;
+    color: var(--emp-text);
+}
+
+.gs-employees-header p {
+    margin: 9px 0 0;
+    color: var(--emp-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.gs-employees-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.gs-employee-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 11px 18px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 180ms ease;
+}
+
+.gs-employee-btn-primary {
+    background: #c9a66b;
+    color: #14283c;
+}
+
+.gs-employee-btn-primary:hover:not(:disabled) {
+    background: #b58e50;
+    transform: translateY(-2px);
+}
+
+.gs-employee-btn-secondary {
+    background: var(--surface, #ffffff);
+    border-color: var(--border, #e2e8f0);
+    color: var(--text-primary, #0f172a);
+}
+
+.gs-employee-btn-secondary:hover:not(:disabled) {
+    background: var(--surface-hover, #f1f5f9);
+    border-color: #c9a66b;
+}
+
+.gs-employee-btn:disabled,
+.gs-employee-icon-button:disabled,
+.gs-employee-view-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.gs-employees-page button:focus-visible,
+.gs-employees-page input:focus-visible,
+.gs-employees-page select:focus-visible,
+.gs-employee-form button:focus-visible {
+    outline: 2px solid #c9a66b;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   EMPLOYEE STATISTICS
+   ========================================== */
+
+.gs-employee-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.gs-employee-stat-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    min-height: 128px;
+    padding: 20px;
+    border: 1px solid var(--emp-border);
+    border-radius: 16px;
+    background: var(--emp-surface);
+    box-shadow: var(--shadow-sm, 0 3px 12px #0f172a08);
+    transition: 200ms ease;
+}
+
+.gs-employee-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #c9a66b80;
+    box-shadow: var(--shadow-md, 0 8px 20px #0f172a10);
+}
+
+.gs-employee-stat-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.gs-employee-stat-content p {
+    margin: 0 0 12px;
+    color: var(--emp-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.gs-employee-stat-content h2 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+    color: var(--emp-text);
+}
+
+.gs-employee-stat-content small {
+    display: block;
+    margin-top: 8px;
+    color: var(--emp-muted);
+    font-size: 11px;
+}
+
+.gs-employee-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+}
+
+.gs-employee-stat-icon.blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.gs-employee-stat-icon.gold {
+    background: #f7eddc;
+    color: #9a753a;
+}
+
+.gs-employee-stat-icon.green {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.gs-employee-stat-icon.purple {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.gs-employee-stat-icon.navy {
+    background: #e5edf5;
+    color: #294e70;
+}
+
+/* ==========================================
+   STAFF DIRECTORY PANEL
+   ========================================== */
+
+.gs-employee-directory {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--emp-border);
+    border-radius: 16px;
+    background: var(--emp-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.gs-employee-directory-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.gs-employee-directory-header h2 {
+    margin: 0;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.gs-employee-directory-header p {
+    margin: 7px 0 0;
+    color: var(--emp-muted);
+    font-size: 13px;
+}
+
+.gs-employee-directory-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ==========================================
+   CARD / TABLE VIEW SWITCH
+   ========================================== */
+
+.gs-employee-view-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--emp-border);
+    border-radius: 10px;
+    background: var(--surface-hover, #f1f5f9);
+}
+
+.gs-employee-view-switch button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--emp-muted);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 180ms ease;
+}
+
+.gs-employee-view-switch button:hover {
+    color: var(--emp-text);
+}
+
+.gs-employee-view-switch button.active,
+.gs-employee-view-switch button[aria-pressed="true"] {
+    background: #14283c;
+    color: #e3c48b;
+    box-shadow: 0 2px 6px #14283c20;
+}
+
+/* ==========================================
+   SEARCH AND FILTERS
+   ========================================== */
+
+.gs-employee-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.gs-employee-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 250px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--emp-border);
+    border-radius: 9px;
+    background: var(--emp-surface);
+    color: var(--emp-muted);
+    transition: 180ms ease;
+}
+
+.gs-employee-search:focus-within {
+    border-color: #c9a66b;
+    box-shadow: 0 0 0 3px #c9a66b20;
+}
+
+.gs-employee-search svg {
+    flex-shrink: 0;
+}
+
+.gs-employee-search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--emp-text);
+    font: inherit;
+    font-size: 13px;
+}
+
+.gs-employee-search input:focus-visible {
+    outline: none;
+}
+
+.gs-employee-search input::placeholder {
+    color: var(--emp-muted);
+}
+
+.gs-employee-filter-select {
+    flex: 1 1 150px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--emp-border);
+    border-radius: 9px;
+    background: var(--emp-surface);
+    color: var(--emp-text);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.gs-employee-filter-select:focus {
+    border-color: #c9a66b;
+}
+
+.gs-employee-results-count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--emp-muted);
+    font-size: 13px;
+}
+
+.gs-employee-results-count strong {
+    color: var(--emp-text);
+}
+
+/* ==========================================
+   EMPLOYEE CARD GRID
+   ========================================== */
+
+.gs-employee-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+}
+
+/* ==========================================
+   EMPLOYEE PROFILE CARD
+   ========================================== */
+
+.gs-employee-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 17px;
+    background: var(--surface, #ffffff);
+    color: var(--text-primary, #0f172a);
+    box-shadow: var(--shadow-sm, 0 4px 15px #0f172a08);
+    transition: transform 220ms ease,
+                box-shadow 220ms ease,
+                border-color 220ms ease;
+}
+
+.gs-employee-card:hover {
+    transform: translateY(-5px);
+    border-color: #c9a66b80;
+    box-shadow: var(--shadow-lg, 0 14px 35px #0f172a15);
+}
+
+/* ==========================================
+   CARD BANNER
+   ========================================== */
+
+.gs-employee-card-banner {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    height: 110px;
+    flex-shrink: 0;
+    padding: 18px;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #14283c 0%,
+        #29465f 100%
+    );
+}
+
+.gs-employee-banner-decoration {
+    position: absolute;
+    top: -65px;
+    right: -35px;
+    width: 190px;
+    height: 190px;
+    border: 1px solid #c9a66b30;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.gs-employee-banner-decoration::before {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    border: 1px solid #c9a66b25;
+    border-radius: 50%;
+}
+
+.gs-employee-banner-decoration::after {
+    content: "";
+    position: absolute;
+    inset: 40px;
+    border: 1px solid #c9a66b20;
+    border-radius: 50%;
+}
+
+.gs-employee-id {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border: 1px solid #ffffff20;
+    border-radius: 6px;
+    background: #ffffff12;
+    color: #e3c48b;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+.gs-employee-banner-icon {
+    position: relative;
+    z-index: 1;
+    color: #c9a66b;
+}
+
+/* ==========================================
+   EMPLOYEE AVATAR
+   ========================================== */
+
+.gs-employee-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.gs-employee-avatar-large {
+    width: 84px;
+    height: 84px;
+    border: 4px solid var(--surface, #ffffff);
+    font-size: 28px;
+    box-shadow: 0 4px 14px #00000012;
+}
+
+.gs-employee-avatar-navy {
+    background: #e5edf5;
+    color: #294e70;
+}
+
+.gs-employee-avatar-gold {
+    background: #f7eddc;
+    color: #9a753a;
+}
+
+.gs-employee-avatar-green {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.gs-employee-avatar-purple {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.gs-employee-avatar-blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.gs-employee-avatar-rose {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+/* ==========================================
+   EMPLOYEE IDENTITY
+   ========================================== */
+
+.gs-employee-card-profile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 0 20px 22px;
+    text-align: center;
+}
+
+.gs-employee-card-profile > .gs-employee-avatar {
+    position: relative;
+    margin-top: -42px;
+}
+
+.gs-employee-card-profile h3 {
+    margin: 4px 0 0;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-primary, #0f172a);
+    overflow-wrap: anywhere;
+}
+
+.gs-employee-card-profile p {
+    margin: 0;
+    color: var(--text-secondary, #64748b);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.gs-employee-department {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 6px 11px;
+    border: 1px solid #c9a66b35;
+    border-radius: 30px;
+    background: #c9a66b15;
+    color: #9a753a;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.gs-employee-department svg {
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   EMPLOYEE CONTACT INFORMATION
+   ========================================== */
+
+.gs-employee-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    flex: 1;
+    min-width: 0;
+    margin: 0 20px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border, #e2e8f0);
+}
+
+.gs-employee-info-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.gs-employee-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 37px;
+    height: 37px;
+    border-radius: 10px;
+    background: var(--surface-hover, #f1f5f9);
+    color: var(--text-secondary, #64748b);
+}
+
+.gs-employee-info-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+.gs-employee-info-content > span {
+    font-size: 11px;
+    color: var(--text-secondary, #64748b);
+}
+
+.gs-employee-info-content > strong {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary, #0f172a);
+}
+
+/* ==========================================
+   SALARY PANEL
+   ========================================== */
+
+.gs-employee-salary-panel {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    margin: 0 20px 20px;
+    padding: 16px;
+    border: 1px solid #c9a66b25;
+    border-radius: 12px;
+    background: linear-gradient(
+        135deg,
+        #f8f5ef,
+        #f7eddc
+    );
+}
+
+.gs-employee-salary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    background: #ecdfc6;
+    color: #9a753a;
+}
+
+.gs-employee-salary-panel > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.gs-employee-salary-panel span {
+    color: #8b7656;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.gs-employee-salary-panel strong {
+    color: #14283c;
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   EMPLOYEE CARD ACTIONS
+   ========================================== */
+
+.gs-employee-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: auto;
+    padding: 17px 20px;
+    border-top: 1px solid var(--border, #e2e8f0);
+}
+
+.gs-employee-view-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    min-height: 41px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #14283c;
+    color: #ffffff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 180ms ease;
+}
+
+.gs-employee-view-button:hover:not(:disabled) {
+    background: #29465f;
+    color: #e3c48b;
+}
+
+.gs-employee-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 41px;
+    height: 41px;
+    padding: 0;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 8px;
+    background: var(--surface, #ffffff);
+    color: var(--text-secondary, #64748b);
+    cursor: pointer;
+    transition: 180ms ease;
+}
+
+.gs-employee-icon-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: #c9a66b;
+}
+
+.gs-employee-edit-button {
+    color: #a17c42;
+}
+
+.gs-employee-edit-button:hover:not(:disabled) {
+    background: #f7eddc;
+    border-color: #c9a66b;
+}
+
+.gs-employee-delete-button {
+    color: #dc2626;
+}
+
+.gs-employee-delete-button:hover:not(:disabled) {
+    background: #fef2f2;
+    border-color: #fca5a5;
+}
+
+/* ==========================================
+   EMPLOYEE TABLE
+   ========================================== */
+
+.gs-employee-table-wrapper {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border: 1px solid var(--emp-border);
+    border-radius: 13px;
+    background: var(--emp-surface);
+    overscroll-behavior-inline: contain;
+}
+
+.gs-employee-table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.gs-employee-table th {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--emp-border);
+    background: var(--surface-hover, #f1f5f9);
+    color: var(--emp-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.gs-employee-table td {
+    padding: 17px 18px;
+    border-bottom: 1px solid var(--emp-border);
+    color: var(--emp-text);
+    line-height: 1.5;
+    vertical-align: middle;
+}
+
+.gs-employee-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.gs-employee-table tbody tr {
+    transition: background 150ms ease;
+}
+
+.gs-employee-table tbody tr:hover {
+    background: var(--surface-hover, #f1f5f9);
+}
+
+.gs-employee-table-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 180px;
+}
+
+.gs-employee-table-profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    max-width: 220px;
+}
+
+.gs-employee-table-profile-info strong {
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.gs-employee-table-profile-info span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    color: var(--emp-muted);
+}
+
+.gs-employee-table-salary {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: #15803d;
+}
+
+.gs-employee-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.gs-employee-table-actions .gs-employee-icon-button {
+    width: 34px;
+    height: 34px;
+}
+
+/* ==========================================
+   PAGINATION
+   ========================================== */
+
+.gs-employee-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-top: 18px;
+    border-top: 1px solid var(--emp-border);
+    color: var(--emp-muted);
+    font-size: 12px;
+}
+
+.gs-employee-pagination-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.gs-employee-pagination select {
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 1px solid var(--emp-border);
+    border-radius: 8px;
+    background: var(--emp-surface);
+    color: var(--emp-text);
+    font: inherit;
+}
+
+.gs-employee-pagination .gs-employee-icon-button {
+    width: 35px;
+    height: 35px;
+}
+
+/* ==========================================
+   NOTIFICATIONS
+   ========================================== */
+
+.gs-employee-alert {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px 17px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.gs-employee-alert > svg {
+    flex-shrink: 0;
+}
+
+.gs-employee-alert > span {
+    flex: 1;
+    min-width: 0;
+}
+
+.gs-employee-alert button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 4px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.gs-employee-alert-success {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #15803d;
+}
+
+.gs-employee-alert-error {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+.gs-employee-alert-warning {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
+/* ==========================================
+   LOADING AND EMPTY STATES
+   ========================================== */
+
+.gs-employee-loading,
+.gs-employee-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-height: 260px;
+    padding: 35px 20px;
+    text-align: center;
+    color: var(--text-secondary, #64748b);
+}
+
+.gs-employee-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #c9a66b15;
+    color: #a17c42;
+}
+
+.gs-employee-empty h3 {
+    margin: 0;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-primary, #0f172a);
+}
+
+.gs-employee-empty p {
+    max-width: 360px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.gs-employee-loading svg {
+    color: #c9a66b;
+}
+
+.gs-employee-spin {
+    animation: employee-spin 900ms linear infinite;
+}
+
+@keyframes employee-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================
+   EMPLOYEE ADD / EDIT FORM
+   ========================================== */
+
+.gs-employee-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: var(--text-primary, #0f172a);
+}
+
+.gs-employee-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border, #e2e8f0);
+}
+
+.gs-employee-form-heading > svg {
+    color: #c9a66b;
+}
+
+.gs-employee-form-heading h3 {
+    margin: 0;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.gs-employee-form-heading p {
+    margin: 6px 0 0;
+    color: var(--text-secondary, #64748b);
+    font-size: 12px;
+}
+
+.gs-employee-fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.gs-employee-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.gs-employee-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.gs-employee-form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.gs-employee-form-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary, #0f172a);
+}
+
+.gs-employee-form-field label span {
+    color: #dc2626;
+}
+
+.gs-employee-form-field input,
+.gs-employee-form-field select,
+.gs-employee-form-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px 13px;
+    box-sizing: border-box;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 9px;
+    outline: none;
+    background: var(--surface, #ffffff);
+    color: var(--text-primary, #0f172a);
+    font: inherit;
+    font-size: 13px;
+    transition: 180ms ease;
+}
+
+.gs-employee-form-field input:focus,
+.gs-employee-form-field select:focus,
+.gs-employee-form-field textarea:focus {
+    border-color: #c9a66b;
+    box-shadow: 0 0 0 3px #c9a66b20;
+}
+
+.gs-employee-form-field input::placeholder,
+.gs-employee-form-field textarea::placeholder {
+    color: var(--text-secondary, #64748b);
+}
+
+.gs-employee-form-field textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.gs-employee-form-fieldset:disabled {
+    opacity: 0.7;
+}
+
+.gs-employee-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border, #e2e8f0);
+}
+
+/* ==========================================
+   EMPLOYEE PROFILE MODAL
+   ========================================== */
+
+.gs-employee-profile-details {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: var(--text-primary, #0f172a);
+}
+
+.gs-employee-profile-banner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 24px;
+    border-radius: 14px;
+    background: linear-gradient(
+        135deg,
+        #14283c,
+        #29465f
+    );
+    color: #ffffff;
+}
+
+.gs-employee-profile-banner .gs-employee-avatar {
+    border-color: #ffffff35;
+}
+
+.gs-employee-profile-banner-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.gs-employee-profile-banner-info h2 {
+    margin: 0;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 25px;
+    font-weight: 600;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+}
+
+.gs-employee-profile-banner-info p {
+    margin: 0;
+    color: #d5deea;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.gs-employee-profile-banner .gs-employee-department {
+    background: #ffffff12;
+    border-color: #c9a66b50;
+    color: #e3c48b;
+}
+
+.gs-employee-detail-heading {
+    margin: 0;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.gs-employee-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.gs-employee-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 10px;
+    background: var(--surface-hover, #f1f5f9);
+}
+
+.gs-employee-detail-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.gs-employee-detail-item span {
+    font-size: 11px;
+    color: var(--text-secondary, #64748b);
+}
+
+.gs-employee-detail-item strong {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.gs-employee-profile-salary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid #c9a66b40;
+    border-radius: 12px;
+    background: #c9a66b12;
+}
+
+.gs-employee-profile-salary span {
+    font-size: 12px;
+    color: var(--text-secondary, #64748b);
+}
+
+.gs-employee-profile-salary strong {
+    color: #9a753a;
+    font-size: 24px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   DARK MODE
+   ========================================== */
+
+[data-theme="dark"] .gs-employees-eyebrow {
+    color: #e3c48b;
+}
+
+[data-theme="dark"] .gs-employee-avatar-navy,
+[data-theme="dark"] .gs-employee-stat-icon.navy {
+    background: #233f59;
+    color: #bfdbfe;
+}
+
+[data-theme="dark"] .gs-employee-avatar-blue,
+[data-theme="dark"] .gs-employee-stat-icon.blue {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+[data-theme="dark"] .gs-employee-avatar-gold,
+[data-theme="dark"] .gs-employee-stat-icon.gold {
+    background: #45361e;
+    color: #e3c48b;
+}
+
+[data-theme="dark"] .gs-employee-avatar-green,
+[data-theme="dark"] .gs-employee-stat-icon.green {
+    background: #123b2b;
+    color: #86efac;
+}
+
+[data-theme="dark"] .gs-employee-avatar-purple,
+[data-theme="dark"] .gs-employee-stat-icon.purple {
+    background: #352354;
+    color: #c4b5fd;
+}
+
+[data-theme="dark"] .gs-employee-avatar-rose {
+    background: #4c1d3b;
+    color: #f9a8d4;
+}
+
+[data-theme="dark"] .gs-employee-department {
+    background: #c9a66b15;
+    color: #e3c48b;
+}
+
+[data-theme="dark"] .gs-employee-salary-panel {
+    background: linear-gradient(
+        135deg,
+        #30291e,
+        #45361e
+    );
+    border-color: #c9a66b35;
+}
+
+[data-theme="dark"] .gs-employee-salary-icon {
+    background: #594626;
+    color: #e3c48b;
+}
+
+[data-theme="dark"] .gs-employee-salary-panel span {
+    color: #c7b79b;
+}
+
+[data-theme="dark"] .gs-employee-salary-panel strong {
+    color: #e3c48b;
+}
+
+[data-theme="dark"] .gs-employee-profile-salary strong {
+    color: #e3c48b;
+}
+
+[data-theme="dark"] .gs-employee-table-salary {
+    color: #86efac;
+}
+
+[data-theme="dark"] .gs-employee-view-button {
+    background: #c9a66b;
+    color: #14283c;
+}
+
+[data-theme="dark"] .gs-employee-view-button:hover:not(:disabled) {
+    background: #e3c48b;
+    color: #14283c;
+}
+
+[data-theme="dark"] .gs-employee-view-switch button.active,
+[data-theme="dark"] .gs-employee-view-switch button[aria-pressed="true"] {
+    background: #c9a66b;
+    color: #14283c;
+}
+
+[data-theme="dark"] .gs-employee-edit-button {
+    color: #e3c48b;
+}
+
+[data-theme="dark"] .gs-employee-edit-button:hover:not(:disabled) {
+    background: #45361e;
+}
+
+[data-theme="dark"] .gs-employee-delete-button {
+    color: #fca5a5;
+}
+
+[data-theme="dark"] .gs-employee-delete-button:hover:not(:disabled) {
+    background: #451a24;
+    border-color: #991b1b;
+}
+
+[data-theme="dark"] .gs-employee-alert-success {
+    background: #123b2b;
+    border-color: #166534;
+    color: #86efac;
+}
+
+[data-theme="dark"] .gs-employee-alert-error {
+    background: #451a24;
+    border-color: #7f1d1d;
+    color: #fca5a5;
+}
+
+[data-theme="dark"] .gs-employee-alert-warning {
+    background: #45351b;
+    border-color: #854d0e;
+    color: #fcd34d;
+}
+
+[data-theme="dark"] .gs-employee-form-field input[type="date"] {
+    color-scheme: dark;
+}
+
+/* ==========================================
+   RESPONSIVE — CONTAINER QUERIES
+   ========================================== */
+
+@container (max-width: 1250px) {
+    .gs-employee-stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@container (max-width: 1050px) {
+    .gs-employee-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (max-width: 700px) {
+    .gs-employee-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gs-employee-directory {
+        padding: 18px;
+    }
+
+    .gs-employee-search {
+        flex-basis: 100%;
+    }
+
+    .gs-employee-filter-select {
+        flex-basis: calc(50% - 12px);
+    }
+}
+
+@container (max-width: 580px) {
+    .gs-employee-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gs-employee-directory-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .gs-employees-header-actions {
+        width: 100%;
+    }
+
+    .gs-employees-header-actions > button {
+        flex: 1;
+    }
+
+    .gs-employee-stat-card {
+        padding: 16px;
+        min-height: 110px;
+    }
+
+    .gs-employee-stat-content h2 {
+        font-size: 20px;
+    }
+
+    .gs-employee-stat-icon {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+@container (max-width: 350px) {
+    .gs-employee-stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gs-employee-filter-select {
+        flex-basis: 100%;
+    }
+
+    .gs-employee-card-actions {
+        padding: 15px;
+        gap: 6px;
+    }
+
+    .gs-employee-card-actions .gs-employee-icon-button {
+        width: 35px;
+        height: 38px;
+    }
+
+    .gs-employee-view-button {
+        font-size: 11px;
+        padding: 8px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE — MOBILE AND MODALS
+   ========================================== */
+
+@media (max-width: 750px) {
+    .gs-employees-page {
+        padding: 16px;
+        gap: 18px;
+    }
+
+    .gs-employees-header h1 {
+        font-size: 28px;
+    }
+
+    .gs-employee-profile-banner {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gs-employee-form-grid,
+    .gs-employee-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gs-employee-form-actions > button {
+        flex: 1;
+    }
+
+    .gs-employee-profile-banner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .gs-employee-profile-banner-info {
+        align-items: center;
+    }
+
+    .gs-employee-profile-banner-info h2 {
+        font-size: 22px;
+    }
+
+    .gs-employee-profile-salary strong {
+        font-size: 21px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .gs-employees-page *,
+    .gs-employee-card *,
+    .gs-employee-form *,
+    .gs-employee-profile-details * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .gs-employee-card:hover,
+    .gs-employee-stat-card:hover,
+    .gs-employee-btn:hover,
+    .gs-employee-icon-button:hover {
+        transform: none;
+    }
+}
+/* Employee form disabled state */
+
+.gs-employee-fieldset:disabled {
+    opacity: 0.7;
+}
+
+.gs-employee-form-field input:disabled,
+.gs-employee-form-field select:disabled,
+.gs-employee-form-field textarea:disabled {
+    cursor: not-allowed;
+}

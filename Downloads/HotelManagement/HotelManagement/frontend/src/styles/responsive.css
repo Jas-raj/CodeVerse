@@ -1,0 +1,987 @@
+
+/* ======================================================
+   GRANDSTAY HOTEL MANAGEMENT SYSTEM
+   GLOBAL RESPONSIVE STYLESHEET
+   ====================================================== */
+
+
+/* ======================================================
+   1. GLOBAL RESPONSIVE FOUNDATION
+   ====================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+}
+
+body {
+    display: block;
+    min-width: 320px;
+}
+
+#root {
+    max-width: none;
+    padding: 0;
+    text-align: left;
+}
+
+img,
+video,
+canvas {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    touch-action: manipulation;
+}
+
+input,
+select,
+textarea {
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* ======================================================
+   2. APPLICATION WORKSPACE
+   ====================================================== */
+
+.gs-app-layout {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+}
+
+.gs-app-layout > .gs-app-workspace {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.gs-app-content {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.gs-app-content > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* ======================================================
+   3. PAGE CONTAINERS
+   ====================================================== */
+
+:is(
+    .gs-dashboard-page,
+    .gs-rooms-page,
+    .gs-bookings-page,
+    .gs-customers-page,
+    .gs-payments-page,
+    .gs-reports-page,
+    .gs-audit-page,
+    .gs-employees-page,
+    .gs-departments-page,
+    .gs-drivers-page,
+    .hk-page,
+    .management-page
+) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* ======================================================
+   4. RESPONSIVE PAGE HEADERS
+   ====================================================== */
+
+:is(
+    .gs-dashboard-header,
+    .gs-rooms-header,
+    .gs-bookings-header,
+    .gs-customers-header,
+    .gs-payments-header,
+    .gs-reports-header,
+    .gs-audit-header,
+    .gs-employees-header,
+    .gs-departments-header,
+    .gs-drivers-header,
+    .hk-page-header,
+    .management-header,
+    .page-header
+) {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+:is(
+    .gs-dashboard-header,
+    .gs-rooms-header,
+    .gs-bookings-header,
+    .gs-customers-header,
+    .gs-payments-header,
+    .gs-reports-header,
+    .gs-audit-header,
+    .gs-employees-header,
+    .gs-departments-header,
+    .gs-drivers-header,
+    .hk-page-header,
+    .management-header,
+    .page-header
+) > div {
+    min-width: 0;
+}
+
+
+/* ======================================================
+   5. RESPONSIVE PANELS
+   ====================================================== */
+
+:is(
+    .dashboard-panel,
+    .gs-card,
+    .gs-driver-chart-panel,
+    .gs-driver-directory,
+    .hk-panel,
+    .management-panel
+) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* ======================================================
+   6. RESPONSIVE TABLES
+   ====================================================== */
+
+/*
+   Tables scroll inside their own containers instead of
+   expanding the entire application workspace.
+*/
+
+:is(
+    .table-wrapper,
+    .table-container,
+    .table-responsive,
+    .management-table-wrapper,
+    .gs-rooms-table-wrapper,
+    .gs-bookings-table-wrapper,
+    .gs-customers-table-wrapper,
+    .gs-payments-table-wrapper,
+    .gs-employees-table-wrapper,
+    .gs-departments-table-wrapper,
+    .gs-driver-table-wrapper,
+    .gs-audit-table-wrapper,
+    .gs-reports-table-wrapper,
+    .hk-table-wrapper
+) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+:is(
+    .table-wrapper,
+    .table-container,
+    .table-responsive,
+    .management-table-wrapper,
+    .gs-bookings-table-wrapper,
+    .gs-driver-table-wrapper,
+    .hk-table-wrapper
+) table {
+    width: 100%;
+}
+
+:is(
+    .table-wrapper,
+    .table-container,
+    .table-responsive,
+    .management-table-wrapper,
+    .gs-bookings-table-wrapper,
+    .gs-driver-table-wrapper,
+    .hk-table-wrapper
+)::-webkit-scrollbar {
+    height: 7px;
+}
+
+:is(
+    .table-wrapper,
+    .table-container,
+    .table-responsive,
+    .management-table-wrapper,
+    .gs-bookings-table-wrapper,
+    .gs-driver-table-wrapper,
+    .hk-table-wrapper
+)::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+:is(
+    .table-wrapper,
+    .table-container,
+    .table-responsive,
+    .management-table-wrapper,
+    .gs-bookings-table-wrapper,
+    .gs-driver-table-wrapper,
+    .hk-table-wrapper
+)::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+/* ======================================================
+   7. RESPONSIVE CHARTS
+   ====================================================== */
+
+.recharts-responsive-container {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.recharts-wrapper {
+    max-width: 100%;
+}
+
+.recharts-legend-wrapper {
+    max-width: 100%;
+}
+
+.recharts-default-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+
+/* ======================================================
+   8. RESPONSIVE FILTERS AND TOOLBARS
+   ====================================================== */
+
+:is(
+    .management-toolbar,
+    .gs-bookings-toolbar,
+    .gs-customers-toolbar,
+    .gs-payments-toolbar,
+    .gs-employees-toolbar,
+    .gs-departments-toolbar,
+    .gs-driver-filters,
+    .gs-rooms-filters,
+    .gs-audit-filters,
+    .gs-reports-filters,
+    .hk-filters
+) {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+:is(
+    .gs-bookings-search,
+    .gs-customers-search,
+    .gs-payments-search,
+    .gs-employees-search,
+    .gs-departments-search,
+    .gs-driver-search,
+    .gs-rooms-search,
+    .hk-search,
+    .search-box
+) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+:is(
+    .gs-bookings-search,
+    .gs-customers-search,
+    .gs-payments-search,
+    .gs-employees-search,
+    .gs-departments-search,
+    .gs-driver-search,
+    .gs-rooms-search,
+    .hk-search,
+    .search-box
+) input {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ======================================================
+   9. RESPONSIVE PAGINATION
+   ====================================================== */
+
+:is(
+    .pagination,
+    .pagination-container,
+    .gs-bookings-pagination,
+    .gs-customers-pagination,
+    .gs-payments-pagination,
+    .gs-employees-pagination,
+    .gs-departments-pagination,
+    .gs-driver-pagination,
+    .hk-pagination,
+    .table-footer
+) {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+:is(
+    .pagination-controls,
+    .gs-driver-pagination-controls
+) {
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+/* ======================================================
+   10. RESPONSIVE FORMS
+   ====================================================== */
+
+:is(
+    .management-form,
+    .gs-booking-form,
+    .gs-driver-form,
+    .hk-form
+) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+:is(
+    .form-grid,
+    .gs-driver-form-grid,
+    .gs-employee-form-grid,
+    .gs-department-form-grid,
+    .hk-form-grid
+) > * {
+    min-width: 0;
+}
+
+:is(
+    .form-field,
+    .gs-driver-form-field,
+    .gs-employee-form-field,
+    .gs-department-form-field
+) :is(input, select, textarea) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+fieldset {
+    min-inline-size: 0;
+}
+
+
+/* ======================================================
+   11. RESPONSIVE MODALS
+   ====================================================== */
+
+:is(
+    .modal-content,
+    .management-modal,
+    .gs-modal,
+    .hk-modal
+) {
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+:is(
+    .modal-actions,
+    .gs-driver-form-actions,
+    .hk-modal-actions
+) {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* ======================================================
+   12. LONG TEXT AND DATA
+   ====================================================== */
+
+:is(
+    .detail-item,
+    .gs-driver-detail-item,
+    .gs-employee-detail-item,
+    .gs-department-detail-item,
+    .hk-detail-grid
+) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* ======================================================
+   13. LARGE DESKTOP
+   1600px AND ABOVE
+   ====================================================== */
+
+@media (min-width: 1600px) {
+
+    .gs-app-content {
+        min-width: 0;
+    }
+
+    :is(
+        .gs-dashboard-page,
+        .gs-rooms-page,
+        .gs-bookings-page,
+        .gs-customers-page,
+        .gs-payments-page,
+        .gs-employees-page,
+        .gs-departments-page,
+        .gs-drivers-page,
+        .hk-page
+    ) {
+        padding-inline: 32px;
+    }
+
+}
+
+
+/* ======================================================
+   14. LAPTOP AND SMALL DESKTOP
+   1025px - 1280px
+   ====================================================== */
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+
+    :is(
+        .gs-dashboard-page,
+        .gs-rooms-page,
+        .gs-bookings-page,
+        .gs-customers-page,
+        .gs-payments-page,
+        .gs-reports-page,
+        .gs-audit-page,
+        .gs-employees-page,
+        .gs-departments-page,
+        .gs-drivers-page,
+        .hk-page
+    ) {
+        padding-inline: 22px;
+    }
+
+    :is(
+        .gs-driver-analytics-grid,
+        .gs-dashboard-charts,
+        .gs-reports-charts-grid
+    ) > * {
+        min-width: 0;
+    }
+
+}
+
+
+/* ======================================================
+   15. TABLET LANDSCAPE
+   901px - 1024px
+   ====================================================== */
+
+@media (min-width: 901px) and (max-width: 1024px) {
+
+    :is(
+        .gs-dashboard-page,
+        .gs-rooms-page,
+        .gs-bookings-page,
+        .gs-customers-page,
+        .gs-payments-page,
+        .gs-reports-page,
+        .gs-audit-page,
+        .gs-employees-page,
+        .gs-departments-page,
+        .gs-drivers-page,
+        .hk-page
+    ) {
+        padding-inline: 18px;
+    }
+
+    :is(
+        .gs-driver-analytics-grid,
+        .gs-dashboard-charts,
+        .gs-reports-charts-grid
+    ) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+
+/* ======================================================
+   16. TABLET PORTRAIT
+   768px - 900px
+   ====================================================== */
+
+@media (min-width: 768px) and (max-width: 900px) {
+
+    .gs-app-layout > .gs-app-workspace {
+        width: 100%;
+        min-width: 0;
+    }
+
+    :is(
+        .gs-dashboard-page,
+        .gs-rooms-page,
+        .gs-bookings-page,
+        .gs-customers-page,
+        .gs-payments-page,
+        .gs-reports-page,
+        .gs-audit-page,
+        .gs-employees-page,
+        .gs-departments-page,
+        .gs-drivers-page,
+        .hk-page
+    ) {
+        padding-inline: 20px;
+    }
+
+    :is(
+        .gs-bookings-stat-grid,
+        .gs-driver-stats-grid,
+        .gs-employee-stats-grid,
+        .gs-department-stats-grid,
+        .hk-stats-grid
+    ) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ======================================================
+   17. MOBILE DEVICES
+   UP TO 767px
+   ====================================================== */
+
+@media (max-width: 767px) {
+
+    .gs-app-layout > .gs-app-workspace {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .gs-app-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+
+    /* PAGE SPACING */
+
+    :is(
+        .gs-dashboard-page,
+        .gs-rooms-page,
+        .gs-bookings-page,
+        .gs-customers-page,
+        .gs-payments-page,
+        .gs-reports-page,
+        .gs-audit-page,
+        .gs-employees-page,
+        .gs-departments-page,
+        .gs-drivers-page,
+        .hk-page,
+        .management-page
+    ) {
+        padding: 16px;
+        gap: 18px;
+    }
+
+
+    /* PAGE HEADINGS */
+
+    .gs-app-content h1 {
+        font-size: clamp(25px, 5vw, 32px);
+        line-height: 1.2;
+    }
+
+    :is(
+        .gs-drivers-header,
+        .gs-bookings-header,
+        .gs-rooms-header,
+        .gs-customers-header,
+        .gs-payments-header,
+        .gs-employees-header,
+        .gs-departments-header,
+        .hk-page-header
+    ) {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+
+    /* HEADER ACTION BUTTONS */
+
+    :is(
+        .gs-drivers-header-actions,
+        .gs-bookings-header-actions,
+        .gs-rooms-header-actions,
+        .gs-customers-header-actions,
+        .gs-payments-header-actions,
+        .gs-employees-header-actions,
+        .gs-departments-header-actions,
+        .hk-header-actions
+    ) {
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    :is(
+        .gs-drivers-header-actions,
+        .gs-bookings-header-actions,
+        .gs-rooms-header-actions,
+        .gs-customers-header-actions,
+        .gs-payments-header-actions,
+        .gs-employees-header-actions,
+        .gs-departments-header-actions,
+        .hk-header-actions
+    ) > button {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+
+    /* STATISTICS GRIDS */
+
+    :is(
+        .gs-bookings-stat-grid,
+        .gs-driver-stats-grid,
+        .gs-employee-stats-grid,
+        .gs-department-stats-grid,
+        .hk-stats-grid
+    ) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+
+    /* ANALYTICS GRIDS */
+
+    :is(
+        .gs-driver-analytics-grid,
+        .gs-dashboard-charts,
+        .gs-reports-charts-grid,
+        .gs-payment-analytics-grid,
+        .gs-employee-analytics-grid,
+        .gs-department-analytics-grid
+    ) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+
+    /* SEARCH AND FILTERS */
+
+    :is(
+        .management-toolbar,
+        .gs-bookings-toolbar,
+        .gs-customers-toolbar,
+        .gs-payments-toolbar,
+        .gs-driver-filters,
+        .gs-employees-toolbar,
+        .gs-departments-toolbar,
+        .hk-filters
+    ) {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    :is(
+        .gs-bookings-search,
+        .gs-customers-search,
+        .gs-payments-search,
+        .gs-driver-search,
+        .gs-employees-search,
+        .gs-departments-search,
+        .hk-search
+    ) {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    :is(
+        .filter-select,
+        .gs-driver-filter-select
+    ) {
+        flex: 1 1 140px;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+
+    /* FORM GRIDS */
+
+    :is(
+        .form-grid,
+        .gs-driver-form-grid,
+        .gs-employee-form-grid,
+        .gs-department-form-grid,
+        .hk-form-grid
+    ) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+
+    /* MOBILE INPUTS */
+
+    :is(
+        .gs-app-content,
+        .modal-content,
+        .gs-modal,
+        .hk-modal
+    ) :is(input, select, textarea) {
+        font-size: 16px;
+    }
+
+
+    /* MODAL SPACING */
+
+    :is(
+        .modal-content,
+        .management-modal,
+        .gs-modal,
+        .hk-modal
+    ) {
+        max-width: calc(100vw - 24px);
+        max-height: calc(100dvh - 24px);
+    }
+
+
+    /* TOUCH TARGETS */
+
+    :is(
+        .primary-button,
+        .secondary-button,
+        .gs-button,
+        .gs-driver-btn,
+        .hk-btn
+    ) {
+        min-height: 44px;
+    }
+
+}
+
+
+/* ======================================================
+   18. SMALL MOBILE DEVICES
+   UP TO 580px
+   ====================================================== */
+
+@media (max-width: 580px) {
+
+    :is(
+        .gs-room-grid,
+        .gs-rooms-grid,
+        .gs-customer-grid,
+        .gs-customers-grid,
+        .gs-employee-grid,
+        .gs-employees-grid,
+        .gs-department-grid,
+        .gs-departments-grid,
+        .gs-driver-grid,
+        .gs-booking-room-grid,
+        .hk-task-grid
+    ) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    :is(
+        .gs-driver-detail-grid,
+        .gs-employee-detail-grid,
+        .gs-department-detail-grid,
+        .detail-grid,
+        .hk-detail-grid
+    ) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    :is(
+        .gs-driver-directory-header,
+        .gs-employee-directory-header,
+        .gs-department-directory-header
+    ) {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    :is(
+        .gs-driver-pagination,
+        .pagination,
+        .table-footer,
+        .hk-pagination
+    ) {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    :is(
+        .modal-actions,
+        .gs-driver-form-actions,
+        .hk-modal-actions
+    ) > button {
+        flex: 1 1 120px;
+    }
+
+    .gs-driver-chart {
+        height: 250px;
+    }
+
+    .gs-driver-detail-banner {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* ======================================================
+   19. EXTRA SMALL MOBILE DEVICES
+   UP TO 400px
+   ====================================================== */
+
+@media (max-width: 400px) {
+
+    :is(
+        .gs-dashboard-page,
+        .gs-rooms-page,
+        .gs-bookings-page,
+        .gs-customers-page,
+        .gs-payments-page,
+        .gs-reports-page,
+        .gs-audit-page,
+        .gs-employees-page,
+        .gs-departments-page,
+        .gs-drivers-page,
+        .hk-page
+    ) {
+        padding: 12px;
+        gap: 14px;
+    }
+
+    :is(
+        .gs-bookings-stat-grid,
+        .gs-driver-stats-grid,
+        .gs-employee-stats-grid,
+        .gs-department-stats-grid,
+        .hk-stats-grid
+    ) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    :is(
+        .gs-driver-stat-card,
+        .gs-driver-chart-panel,
+        .gs-driver-directory,
+        .dashboard-panel
+    ) {
+        padding: 14px;
+    }
+
+    :is(
+        .filter-select,
+        .gs-driver-filter-select
+    ) {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+}
+
+
+/* ======================================================
+   20. MOBILE LANDSCAPE
+   ====================================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    :is(
+        .modal-content,
+        .management-modal,
+        .gs-modal,
+        .hk-modal
+    ) {
+        max-height: calc(100dvh - 20px);
+        overflow-y: auto;
+    }
+
+}
+
+
+/* ======================================================
+   21. TOUCH SCREEN IMPROVEMENTS
+   ====================================================== */
+
+@media (pointer: coarse) {
+
+    :is(
+        .gs-driver-action-button,
+        .hk-icon-button
+    ) {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+}
+
+
+/* ======================================================
+   22. ACCESSIBILITY
+   REDUCED MOTION
+   ====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gs-app-layout *,
+    .gs-app-layout *::before,
+    .gs-app-layout *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* ======================================================
+   END OF GRANDSTAY RESPONSIVE STYLESHEET
+   ====================================================== */
