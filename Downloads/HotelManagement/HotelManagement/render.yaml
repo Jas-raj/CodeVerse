@@ -2,7 +2,7 @@ services:
   - type: web
     name: grandstay-api
     runtime: python
-    rootDir: backend
+    rootDir: Downloads/HotelManagement/HotelManagement/backend
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
     startCommand: gunicorn config.wsgi:application
     envVars:
@@ -26,7 +26,7 @@ services:
   - type: web
     name: grandstay-frontend
     runtime: static
-    rootDir: frontend
+    rootDir: Downloads/HotelManagement/HotelManagement/frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     envVars:
